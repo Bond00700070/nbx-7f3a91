@@ -198,8 +198,21 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 @media(min-width:620px){.call-layout{grid-template-columns:1fr 1fr}.call-overview,.call-extra,.call-empty{grid-column:span 2}.call-hours{grid-column:span 2}.call-card{padding:10px 12px}}
 
 #viewHome .links{flex-wrap:wrap}
+
+.finance-inline{margin:2px 0 0;color:#126053;font-size:13px;font-weight:650;line-height:1.32}
+.finance-compare{list-style:none;margin:4px 0;padding:0;font-size:14px;line-height:1.4}
+.finance-compare li{border-top:1px solid #d8e5e6;margin:5px 0 0;padding:5px 0 1px}
+.finance-service{display:block;color:#173840}
+.finance-pair{display:flex;flex-wrap:wrap;gap:1px 13px}
+.finance-value{color:#126053}
+.call-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 2px 3px}
+.call-quick::-webkit-scrollbar{display:none}.call-quick button{flex:0 0 auto;white-space:nowrap}
+.call-quick .finance-shortcut{border-color:#519b8e;color:#0c5a4b;background:#e9f5f1}
+.call-quick .finance-shortcut[aria-pressed="true"]{background:#196e5e;color:white}
+.finance-directory{border-color:#9bbdb7}.finance-directory>.finance-compare{max-height:min(60vh,650px);overflow:auto;padding-inline-end:3px}
+
 </style>
-<!-- build:5 -->
+<!-- build:6 -->
 </head>
 <body>
 <div class="wrap">
@@ -1546,21 +1559,277 @@ function quotedRange(items) {
   return lo === hi ? egp(lo) : 'يبدأ من ' + egp(lo) + ' وينتهي عند ' + egp(hi) + ' للخيارات المدرجة.';
 }
 
+const FINANCE_KEYS = {
+ "كيوسويتش": [
+  "ليزر",
+  "كيوسويتش"
+ ],
+ "RRS وايتنج": [
+  "سكين بوستر",
+  "rrs whitening"
+ ],
+ "تقشير كيميائي": [
+  "تقشير",
+  "كيميائي"
+ ],
+ "مي لاين": [
+  "تقشير",
+  "مي لاين"
+ ],
+ "آرت أكوا": [
+  "سكين بوستر",
+  "ارت اكوا"
+ ],
+ "ديرما بن": [
+  "ديرما بن",
+  ""
+ ],
+ "فراكشنال": [
+  "ليزر",
+  "فراكشنال"
+ ],
+ "بوتكس كوري": [
+  "بوتكس كوري — ايفتوكس"
+ ],
+ "الرجان / بوكتور/ زاومين (أصناف منفصلة في الشيت)": [
+  "بوتكس",
+  "الرجان / بوكتور/ زاومين"
+ ],
+ "الرجان / بوكتور / زاومين (أصناف منفصلة في الشيت)": [
+  "بوتكس",
+  "الرجان / بوكتور/ زاومين"
+ ],
+ "فيلر خدود فوليوم، لو المطلوب امتلاء الخد": [
+  "فيلر خدود فوليوم",
+  "اس في /لارج"
+ ],
+ "فيلر خدود ليفتنج، لو المطلوب دعم الخد": [
+  "فيلر خدود ليفتنج",
+  "اكس اكس لارج/التراديب /اكس لارج /نوفيا مان /جفديرم"
+ ],
+ "RRS Eye": [
+  "سكين بوستر",
+  "rrs eye"
+ ],
+ "فيلر تحت العين": [
+  "فيلر تحت العين",
+  "جولد /جي بي"
+ ],
+ "يالو برو ينج آي": [
+  "سكين بوستر",
+  "يالو برو ينج اي"
+ ],
+ "سجنتشر": [
+  "سكين بوستر",
+  "سجنتشر"
+ ],
+ "بروفايلو استراكتور": [
+  "سكين بوستر",
+  "بروفيلو استراكتور"
+ ],
+ "سيفيرا": [
+  "هيبرد فيلر",
+  "سفيرا"
+ ],
+ "كربون ليزر": [
+  "ليزر",
+  "كربون ليزر"
+ ],
+ "فيلر شفايف": [
+  "فيلر شفايف",
+  "ميديم /ال في /سيفا فوليوم /دايموند"
+ ],
+ "تعرق رفينكس": [
+  "بوتكس",
+  "تعرق رفينكس"
+ ],
+ "سيل بوستر": [
+  "سكين بوستر",
+  "سيل بوستر"
+ ],
+ "SR - سكين بوستر سويسري لجودة البشرة": [
+  "سكين بوستر",
+  "الحزين sr"
+ ],
+ "بروفايلو": [
+  "سكين بوستر",
+  "بروفايلو"
+ ],
+ "RRS هيالفت": [
+  "سكين بوستر",
+  "rrs hyalift"
+ ],
+ "جالور": [
+  "سكين بوستر",
+  "جالور"
+ ],
+ "RRS لونج لاستنج": [
+  "سكين بوستر",
+  "rrs long lasting"
+ ],
+ "فيلر خدود فوليوم": [
+  "فيلر خدود فوليوم",
+  "اس في /لارج"
+ ],
+ "فيلر داينمك": [
+  "فيلر داينمك",
+  "ريدنيستي 2"
+ ],
+ "فيلر خدود ليفتنج": [
+  "فيلر خدود ليفتنج",
+  "اكس اكس لارج/التراديب /اكس لارج /نوفيا مان /جفديرم"
+ ],
+ "RRS Whitening": [
+  "سكين بوستر",
+  "rrs whitening"
+ ],
+ "SR": [
+  "سكين بوستر",
+  "الحزين sr"
+ ],
+ "زيلاديرم آي": [
+  "سكين بوستر",
+  "زيلاديرم اي"
+ ],
+ "ريتش ٥ مل": [
+  "plla",
+  "ريتش ٥ ملي"
+ ],
+ "ريتش ١٠ مل": [
+  "plla",
+  "ريتش ١٠ ملي"
+ ],
+ "أوليديا": [
+  "plla",
+  "الوديا"
+ ],
+ "استفيل / اسكلبترا": [
+  "plla",
+  "استفيل/ اسكلبترا"
+ ],
+ "نوفا ٢٠٠": [
+  "plla",
+  "نوفا 200"
+ ],
+ "نوفا ٤٠٠": [
+  "plla",
+  "نوفا 400"
+ ],
+ "رفيرسا": [
+  "plla",
+  "رفيرسا"
+ ],
+ "نوفوما": [
+  "كالسيوم فيلر",
+  "نوفوما"
+ ],
+ "ريدياس": [
+  "كالسيوم فيلر",
+  "ريدياس"
+ ],
+ "سيفيرا (هيبرد ومحفز)": [
+  "هيبرد فيلر",
+  "سفيرا"
+ ],
+ "باشيو": [
+  "سكين بوستر",
+  "باشيو"
+ ]
+};
+const FINANCE_NONE = 'مفيش تقسيط مسجّل في الشيت';
+const FINANCE_ENDO = /تحديد (?:ال)?منطقة/;
+function financeNumber(s) {
+  const arabic='٠١٢٣٤٥٦٧٨٩', persian='۰۱۲۳۴۵۶۷۸۹';
+  const v=String(s??'').trim().replace(/[٠-٩۰-۹]/g,c=>String(Math.max(arabic.indexOf(c),persian.indexOf(c))))
+    .replace(/[^\S\n]+جنيه$/u,'').replace(/[٬,]/g,'');
+  return /^\d+$/.test(v) && Number(v)>0 ? Number(v) : null;
+}
+function financeSource() {
+  if(!LIB)return [];
+  const sec=homeRef('pr3');
+  const rows=[];
+  for(const table of sec?.blocks||[]) {
+    const i=table.head?.indexOf('سعر التقسيط')??-1;
+    if(table.t!=='t'||i<0)continue;
+    const split=i===3;
+    for(const row of table.rows) {
+      const key=split?[row[0]]:row.slice(0,2);
+      const cash=split?row[2]:(row[4]||row[3]);
+      rows.push({key, name:split||!row[1]?row[0]:row[0]+' · '+row[1], cash, installment:financeNumber(row[i]), sourceNote:row[i]||''});
+    }
+  }
+  return rows;
+}
+function financeItem(label, source) {
+  const key=FINANCE_KEYS[label];
+  if(!key)return null;
+  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>norm(x)===norm(b[i]));
+  return source.find(r=>same(r.key,key))||null;
+}
+function pickFinanceRows(group, source) {
+  if(group.label==='الترطيب: Lip Booster') {
+    const bacio=financeItem('باشيو',source);
+    return [{name:'باشيو', cash:egp(financeNumber(bacio?.cash)||10800), amount:bacio?.installment}, {name:'باقي خيارات Lip Booster', cash:'تبدأ من ١٬٥٠٠ جنيه', amount:null}];
+  }
+  if(group.label==='اندوليفت حسب المنطقة') {
+    const note=source.find(r=>norm(r.key[0]).startsWith('اندو ليفت'))?.sourceNote;
+    return [{name:'اندوليفت حسب المنطقة',cash:group.quote,amount:null,note:note||'التقسيط حسب المنطقة يتأكد مع الفرع.'}];
+  }
+  if(!group.items?.length) return [{name:'التقسيط',cash:group.quote||'',amount:null}];
+  return group.items.map(([name,value,marker])=>{
+    const s=financeItem(name,source);
+    const price=financeNumber(s?.cash)||value;
+    return {name,cash:(marker==='from'?'يبدأ من ':'')+egp(price),amount:s?.installment};
+  });
+}
+function financeSummary(group,source){
+  if(!LIB)return libFailed?'التقسيط: مرجع الأسعار مش متاح دلوقتي.':'التقسيط: الأسعار بتحمّل…';
+  let rows=pickFinanceRows(group,source);
+  if(rows.some(r=>r.note))return 'التقسيط: '+rows.find(r=>r.note).note;
+  const known=rows.filter(r=>r.amount!=null);
+  if(!known.length)return 'التقسيط: '+FINANCE_NONE+'.';
+  if(group.label==='الترطيب: Lip Booster')return 'التقسيط: باشيو '+egp(known[0].amount)+'؛ باقي الخيارات مفيش تقسيط مسجّل.';
+  const lo=Math.min(...known.map(r=>r.amount)),hi=Math.max(...known.map(r=>r.amount));
+  const main='التقسيط: '+(lo===hi?egp(lo):'من '+egp(lo)+' إلى '+egp(hi));
+  return rows.length===known.length?main+'.':main+' للأصناف المسجّلة؛ الباقي مفيش تقسيط مسجّل.';
+}
+function financeRowsNode(rows, includeNames=true){
+  const list=el('ul','finance-compare');
+  for(const row of rows){
+    const item=el('li');
+    if(includeNames&&row.name!=='التقسيط')item.append(el('strong','finance-service',row.name));
+    const pair=el('div','finance-pair');
+    const cash=el('span',null); cash.append(el('b',null,'النقدي: '),document.createTextNode(row.cash));
+    const fin=el('span','finance-value'); fin.append(el('b',null,'التقسيط: '),document.createTextNode(row.note||(row.amount!=null?egp(row.amount):FINANCE_NONE)));
+    pair.append(cash,fin); item.append(pair); list.append(item);
+  }
+  return list;
+}
+function financeCashLabel(v){const n=financeNumber(v);return n?egp(n):v;}
+function financeDirectory(){
+ const box=el('section','call-card finance-directory');
+ box.append(el('h3',null,'سعر التقسيط في نبض'));
+ box.append(el('p','call-note','السعر الإجمالي في الشيت، مش القسط الشهري. اكتب الشكوى أو اسم الخدمة عشان تعرض الاختيارات المرتبطة بيها.'));
+ if(!LIB){box.append(el('p','call-note',libFailed?'مرجع الأسعار مش متاح دلوقتي.':'الأسعار بتحمّل…'));return box;}
+ const all=financeSource().filter(r=>r.installment||FINANCE_ENDO.test(r.sourceNote));
+ const list=financeRowsNode(all.map(r=>({name:r.name,cash:financeCashLabel(r.cash),amount:r.installment,note:FINANCE_ENDO.test(r.sourceNote)?r.sourceNote:''})));
+ box.append(list);
+ return box;
+}
+
 function complaintPrices(data) {
   const box = el('section', 'complaint-panel quote-panel');
   box.append(el('h2', null, 'أسعار نبض حسب الحالة'));
+  const finance=financeSource();
   box.append(el('p', 'complaint-note', 'دي أسعار الخدمات المدرجة، مش تكلفة الخطة كاملة. الدكتور يحدد الإجراء، والفرع يؤكد السعر ووحدة الحساب قبل الحجز.'));
   for (const group of data.prices) {
     const item = el('div', 'complaint-group');
     item.append(el('h3', null, group.label));
     item.append(el('p', 'complaint-range', group.quote || quotedRange(group.items)));
-    if (group.items?.length) {
-      const d = disclosure('السعر لكل اختيار', 'complaint-items');
-      const list = el('dl');
-      for (const [label, amount, marker] of group.items) {
-        list.append(el('dt', null, label), el('dd', null, (marker === 'from' ? 'يبدأ من ' : '') + egp(amount)));
-      }
-      d.append(list);
+    item.append(el('p', 'finance-inline', financeSummary(group,finance)));
+    if (LIB && (group.items?.length || group.label==='الترطيب: Lip Booster')) {
+      const d=disclosure('النقدي والتقسيط لكل اختيار','complaint-items');
+      d.append(financeRowsNode(pickFinanceRows(group,finance)));
       item.append(d);
     }
     box.append(item);
@@ -2302,6 +2571,11 @@ const todayCairo = () => new Intl.DateTimeFormat('ar-EG', {weekday:'long', timeZ
 let callBranch = '';
 let callDay = todayCairo();
 let callWriting = false;
+let callFinancing = false;
+const callFinancePrompt=el('button','finance-shortcut','تقسيط؟');
+callFinancePrompt.type='button';
+callFinancePrompt.setAttribute('aria-pressed','false');
+callFinancePrompt.addEventListener('click',()=>{callFinancing=!callFinancing;renderCall();});
 const CALL_SEEDS = [['خدودي','خدودي'],['بقع في وشي','بقع في وشي'],['شعر زيادة','شعر زيادة'],['لغد','لغد'],['هالات','سواد تحت عيني']];
 const CALL_STEPS = {
   cheek:['اسأل: الخد ولا الصدغ؟ حفر، لون، ترهل ولا نقص امتلاء؟','لو السؤال عن فيلر، فرّق بين سعر الخد وعرض الصدغ. الكشف يحدد الإجراء.'],
@@ -2341,6 +2615,8 @@ function clearCall(focus = false) {
   callBranch = '';
   callDay = todayCairo();
   callWriting = false;
+  callFinancing = false;
+  callFinancePrompt.setAttribute('aria-pressed','false');
   callAnnounce.textContent = '';
   callResult.replaceChildren();
   if (focus) { renderCall(); window.scrollTo(0,0); callQuery.focus({preventScroll:true}); }
@@ -2353,6 +2629,7 @@ function callSuggestions(terms, parent) {
     parent.append(b);
   });
 }
+callQuick.append(callFinancePrompt);
 callSuggestions(CALL_SEEDS, callQuick);
 callReset.addEventListener('click', () => clearCall(true));
 function scrubContactText() {
@@ -2378,9 +2655,10 @@ function callPriceText(g) {
     .replace(/ للخيارات المدرجة\./u,'.');
   return quotedRange(g.items || []).replace(/ للخيارات المدرجة\./u,'.');
 }
-function callPriceCard(entry, data) {
+function callPriceCard(entry, data, showFinance) {
   const c=el('section','call-card call-cost');
-  c.append(el('h3',null,'السعر في نبض'));
+  c.append(el('h3',null,showFinance?'النقدي والتقسيط في نبض':'السعر في نبض'));
+  const finance=financeSource();
   const list=el('div','call-prices');
   const filtered=entry.id==='shaar' && callBranch && callBranch in CALL_HAIR_GROUP;
   const prices=filtered ? [data.prices[CALL_HAIR_GROUP[callBranch]]] : data.prices;
@@ -2389,8 +2667,11 @@ function callPriceCard(entry, data) {
     const row=el('p','call-price');
     row.append(el('small',null,g.label+': '),el('b',null,callPriceText(g)));
     list.append(row);
+    list.append(el('p','finance-inline',financeSummary(g,finance)));
+    if(showFinance&&LIB&&(g.items?.length||g.label==='الترطيب: Lip Booster'))list.append(financeRowsNode(pickFinanceRows(g,finance)));
   }
   c.append(list);
+  if(showFinance)c.append(el('p','call-note','التقسيط سعر إجمالي من الشيت، مش مبلغ قسط شهري.'));
   if(entry.id==='shaar') c.append(el('p','call-note','سعر النبضة مش سعر الجلسة.'));
   return c;
 }
@@ -2468,12 +2749,19 @@ function callHours(entry,data,rerender){
 }
 function renderCall(focusedControl=''){
   if(location.hash!=='#/call')return;
-  const q=callQuery.value;
+  const original=norm(callQuery.value);
+  const paymentTokens=/^(?:التقسيط|بالتقسيط|تقسيط|الاقساط|اقساط|بالاقساط)$/;
+  const words=original.split(' ');
+  const inline=words.some(w=>paymentTokens.test(w));
+  const q=inline?words.filter(w=>!paymentTokens.test(w)).join(' '):callQuery.value;
   const nq=norm(q);
+  const showFinance=callFinancing||inline;
+  callFinancePrompt.setAttribute('aria-pressed',String(callFinancing));
   callResult.replaceChildren();
   callQuick.classList.toggle('active-search',nq.length>=2);
   if(nq.length<2){
-    callAnnounce.textContent='';
+    callAnnounce.textContent=showFinance?'قائمة أسعار التقسيط.':'';
+    if(showFinance){callResult.append(financeDirectory());return;}
     const empty=el('div','call-card call-empty');
     empty.append(el('p',null,'اكتب أول كلمتين من الشكوى، أو دوس على اقتراح. سعر نبض وخطوات الرد ومواعيد الدكاترة هيظهروا هنا.'));
     callResult.append(empty);
@@ -2481,6 +2769,18 @@ function renderCall(focusedControl=''){
   }
   const found=rank(q);
   const best=found[0];
+  if(showFinance&&LIB){
+    const lookup=norm(q).replace(/تنضيف/g,'تنظيف');
+    const exact=financeSource().filter(row=>row.key.some(k=>norm(k)===lookup));
+    if(exact.length && (!best||best.score<160)){
+      const paid=el('section','call-card finance-directory');
+      paid.append(el('h3',null,'النقدي والتقسيط في الشيت'));
+      paid.append(financeRowsNode(exact.map(v=>({name:v.name,cash:financeCashLabel(v.cash),amount:v.installment,note:FINANCE_ENDO.test(v.sourceNote)?v.sourceNote:''}))));
+      paid.append(el('p','call-note','التقسيط سعر إجمالي، مش مبلغ القسط الشهري.'));
+      callResult.append(paid);
+      return;
+    }
+  }
   if(!best||best.score<8){
     callAnnounce.textContent='الشكوى مش واضحة.';
     const empty=el('div','call-card call-empty');
@@ -2508,7 +2808,7 @@ function renderCall(focusedControl=''){
   const terms=el('p','call-termline');
   terms.append(el('b',null,'كلام تاني لنفس الشكوى: '),document.createTextNode(selectedTerms.join(' · ')));
   overview.append(terms);
-  grid.append(overview,callPriceCard(e,data));
+  grid.append(overview,callPriceCard(e,data,showFinance));
   const how=el('section','call-card');
   how.append(el('h3',null,'خطوات الرد'));
   const steps=el('ol','call-steps');
