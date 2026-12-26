@@ -115,6 +115,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .libcard p{margin:6px 0 0;font-size:13px;color:#585254;line-height:1.7}
 .libcard button{margin-top:9px;min-height:34px;padding:6px 12px;border:1px solid #0F4C5C;border-radius:18px;background:#fff;color:#0F4C5C;font:inherit;font-size:13px;cursor:pointer}
 .libcard button:hover{background:#f4f8f9}
+.libbody a.lnk{color:#0b57a4;text-decoration:underline;word-break:break-all}
 </style>
 <!-- build:3 -->
 </head>
@@ -523,9 +524,25 @@ function libSnippet(row, q) {
   return pick.length > 170 ? pick.slice(0, 170).trim() + '…' : pick;
 }
 
+function libLink(node, s) {
+  const re = /(https?:\/\/[^\s]+)/g;
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) node.append(document.createTextNode(s.slice(last, m.index)));
+    const a = el('a', 'lnk', m[0]);
+    a.href = m[0];
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    node.append(a);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) node.append(document.createTextNode(s.slice(last)));
+  return node;
+}
+
 function libNode(b) {
   if (b.t === 'h') return el('h3', null, b.x);
-  if (b.t === 'p') return el('p', null, b.x);
+  if (b.t === 'p') return libLink(el('p'), b.x);
   if (b.t === 'l') {
     const ul = document.createElement('ul');
     (b.x || []).forEach((li) => ul.append(el('li', null, li)));
