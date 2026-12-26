@@ -563,7 +563,7 @@ function libNode(b) {
     row.slice(1).forEach((cell, i) => {
       if (!cell || cell === '—') return;
       const label = wide ? (b.head[i + 1] || '') + ': ' : '';
-      r.append(el('span', null, label + cell));
+      r.append(libLink(el('span'), label + cell));
     });
     wrap.append(r);
   });
