@@ -149,8 +149,57 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .complaint-inset>.libbody{padding:6px 10px}
 .legacy-complaint .opt{margin-bottom:8px}
 
+/* mobile-first call desk; scoped so the original views keep their layout */
+#viewCall{--ct:#0b5060;--ci:#173840;--cb:#dbe6e7;--cp:#f2f8f8;max-width:680px;margin:0 auto;color:var(--ci);padding:9px 0 16px;font-size:15px;line-height:1.42}
+.call-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.call-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.call-header h1{font-size:24px;line-height:1.15;margin:0;color:var(--ci)}
+.call-back{display:inline-flex;min-height:32px;align-items:center;color:var(--ct);font-size:12px;font-weight:650;text-underline-offset:3px}
+.call-reset{min-height:46px;border:1px solid var(--ct);border-radius:12px;background:var(--ct);color:white;padding:5px 10px;font:inherit;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+.call-query{width:100%;height:54px;border:1.5px solid #789da4;border-radius:13px;background:#fff;color:#122e34;padding:1px 12px;font:inherit;font-size:18px;line-height:1.2}
+.call-query::placeholder{color:#587279}
+#viewCall :focus-visible{outline:2px solid #087388;outline-offset:2px}
+.call-privacy{font-size:12px;color:#536b70;margin:4px 1px 5px}
+.call-quick,.call-alts{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 7px}
+.call-quick button,.call-alts button,.call-term{min-height:44px;min-width:44px;border:1px solid #cddfe2;border-radius:9px;background:var(--cp);font:inherit;font-size:13px;font-weight:620;line-height:1.15;color:#144755;cursor:pointer;padding:3px 8px}
+.call-layout{display:grid;gap:6px}
+.call-card{padding:8px 9px;border:1px solid var(--cb);border-radius:12px;background:white;min-width:0;overflow-wrap:anywhere}
+.call-card h2,.call-card h3{margin:0;color:var(--ct);line-height:1.28;font-size:15px}
+.call-card .call-title{font-size:20px;margin-bottom:2px;color:var(--ci)}
+.call-label{display:block;color:var(--ct);font-weight:650;font-size:12px;margin:0 0 1px}
+.call-termline{font-size:13px;color:#50676d;margin:2px 0 0;line-height:1.35}
+.call-termline b{color:#24515e}
+.call-essential{margin:3px 0 0;font-size:14px;line-height:1.38}
+.call-cost{border-color:#c3dadd;background:#f7fbfb}
+.call-prices{display:grid;gap:4px;margin-top:5px}
+.call-price{display:block;margin:0;font-size:14px;line-height:1.34}
+.call-price b{color:#123c46}
+.call-price small{font-size:12px;color:#4c656b;font-weight:620;margin-inline-end:3px}
+.call-steps{margin:4px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.35}
+.call-steps li+li{margin-top:2px}
+.call-controls{display:grid;grid-template-columns:minmax(0, 1.34fr) minmax(0, 1fr);gap:6px;margin:5px 0 0}
+.call-controls label{font-size:11px;font-weight:650;color:#48646a;min-width:0}
+.call-controls select{width:100%;display:block;background:#fff;border:1px solid #adc4c8;border-radius:9px;height:44px;color:var(--ci);font:inherit;font-size:14px;padding:3px 5px}
+.call-shifts{margin:4px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.38}
+.call-shifts li{margin:3px 0 0;white-space:pre-line}
+.call-shifts p,.call-week p{margin:2px 0 0;white-space:pre-line}
+.call-note{margin:3px 0 0;color:#4c656b;font-size:12px;line-height:1.35}
+.call-caution{color:#725323}
+.call-extra{margin-top:1px;border:1px solid #e2ecec;border-radius:10px;padding:0 8px;background:#fbfdfd}
+.call-extra summary{min-height:43px;color:var(--ct);cursor:pointer;padding:10px 0 7px;font-size:13px;font-weight:650}
+.call-extra[open]>div{padding:0 0 8px}
+.call-extra p{margin:4px 0;font-size:13px}
+.call-week{margin:4px 0;padding:0;list-style:none}
+.call-week li{border-top:1px solid var(--cb);padding:5px 0}
+.call-empty{background:var(--cp);font-size:14px}
+.call-empty p{margin:2px 0}
+.call-home-link{font-weight:700;color:#0b5060!important;white-space:nowrap}
+@media(max-width:500px){.wrap:has(#viewCall.on){padding-inline:10px}.call-quick{gap:4px}.call-quick button{padding-inline:6px}.call-card{border-radius:10px}}
+@media(min-width:620px){.call-layout{grid-template-columns:1fr 1fr}.call-overview,.call-extra,.call-empty{grid-column:span 2}.call-hours{grid-column:span 2}.call-card{padding:10px 12px}}
+
+#viewHome .links{flex-wrap:wrap}
 </style>
-<!-- build:4 -->
+<!-- build:5 -->
 </head>
 <body>
 <div class="wrap">
@@ -166,10 +215,23 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
         </div>
       </div>
       <p class="hint" id="hint">اكتبي زي ما المريضة قالتها. تقدري تشوفي معنى الكلام، أسعار نبض ومواعيد الفروع.</p>
-      <div class="links"><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
+      <div class="links"><a class="call-home-link" href="#/call">وضع كول سنتر</a><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
       <div class="chat" id="chat"></div>
     </div>
   </section>
+
+    <section class="view" id="viewCall" aria-labelledby="callTitle">
+      <div class="call-header">
+        <div><a class="call-back" href="#/">الصفحة الأصلية</a><h1 id="callTitle">وضع كول سنتر</h1></div>
+        <button type="button" class="call-reset" id="callReset">مكالمة جديدة</button>
+      </div>
+      <label for="callQuery" class="call-sr">شكوى المريضة بالعامية</label>
+      <input class="call-query" id="callQuery" type="search" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="اكتب الشكوى زي ما اتقالت…" aria-describedby="callPrivacy">
+      <p id="callPrivacy" class="call-privacy">اكتب الشكوى بس، من غير اسم أو رقم. اللي بتكتبه هنا مش بيتحفظ ولا بيتبعت.</p>
+      <div id="callQuick" class="call-quick" aria-label="شكاوى شائعة"></div>
+      <p id="callAnnouncement" class="call-sr" aria-live="polite" aria-atomic="true"></p>
+      <div id="callResult"></div>
+    </section>
 
   <section class="view" id="viewRefs">
     <div class="bar"><a class="back" href="#/">الأداة</a><h1>المراجع</h1></div>
@@ -2219,12 +2281,255 @@ function loadLib() {
       libFlatten();
       if ((location.hash || '#/') === '#/lib') renderLib();
       renderHome(input.value);
+      if (location.hash === '#/call') renderCall();
     })
     .catch(() => {
       libFailed = true;
       libCount.textContent = 'ملف المرجع مش بيتحمّل. جرّب تحديث الصفحة.';
       renderHome(input.value);
+      if (location.hash === '#/call') renderCall();
     });
+}
+
+/* Call mode: all search, result and selection state stays in this page's memory. */
+const callQuery = document.getElementById('callQuery');
+const callResult = document.getElementById('callResult');
+const callAnnounce = document.getElementById('callAnnouncement');
+const callQuick = document.getElementById('callQuick');
+const callReset = document.getElementById('callReset');
+const CALL_DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const todayCairo = () => new Intl.DateTimeFormat('ar-EG', {weekday:'long', timeZone:'Africa/Cairo'}).format(new Date());
+let callBranch = '';
+let callDay = todayCairo();
+let callWriting = false;
+const CALL_SEEDS = [['خدودي','خدودي'],['بقع في وشي','بقع في وشي'],['شعر زيادة','شعر زيادة'],['لغد','لغد'],['هالات','سواد تحت عيني']];
+const CALL_STEPS = {
+  cheek:['اسأل: الخد ولا الصدغ؟ حفر، لون، ترهل ولا نقص امتلاء؟','لو السؤال عن فيلر، فرّق بين سعر الخد وعرض الصدغ. الكشف يحدد الإجراء.'],
+  kalf:['اسأل: البقع من إمتى؟ في الخدود أو الجبهة؟','الكشف يفرّق بين الكلف وأنواع التصبغ قبل اختيار الجلسة.'],
+  tasbaghat:['اسأل: المكان، لون البقعة، وبدأت قبل ولا بعد الحبوب أو الشمس؟','وجّه لكشف جلدية عشان يحدد النوع والسعر المناسب.'],
+  hobob:['اسأل: في حبوب بتطلع دلوقتي ولا آثار قديمة؟','احجز كشف جلدية؛ ما تحددش جلسة من وصف الحبوب بس.'],
+  nadabat:['اسأل: الأثر حفرة في الجلد ولا بقعة لونها غامق؟','الكشف يحدد نوع الجهاز أو الخدمة وعدد الجلسات.'],
+  tasalut:['اسأل: التساقط زاد ولا في فراغات أو قلة كثافة؟','وجّه لجلدية، مش إزالة الشعر بالليزر.'],
+  shaar:['اسأل: أنهي منطقة، وأنهي فرع؟','اقتبس حسب وحدة الفرع: نبضة أو باكدج أو منطقة. أكّد الموعد مع الفرع.'],
+  taga3eed:['اسأل: الخط ظاهر مع الحركة بس ولا وهو ثابت؟','الدكتور يحدد الأنسب؛ الأسعار حسب المنتج والمنطقة.'],
+  halat:['اسأل: اللي باين لون، تجويف، ولا انتفاخ؟','احجز كشف؛ كل سبب له اختيار مختلف.'],
+  tarahol:['اسأل: أنهي منطقة؟ ترهل ولا نقص امتلاء أو لغد؟','فرّق بين سعر الترا فورمر وسعر اندوليفت؛ الدكتور يحدد الاختيار.'],
+  nahafa:['اسأل: في دهون تحت الدقن ولا المطلوب فيلر الذقن؟','ما تخلطش عرض الفيلر بسعر اندوليفت.'],
+  masam:['اسأل: مسام واضحة ولا حفر قديمة من الحبوب؟','الدكتور يحدد الخدمة والعدد بعد الكشف.'],
+  wahma:['اسأل: موجودة من إمتى؟ لو بتكبر أو بتنزف وجّه للكشف.','ما تحددش سعر إزالة قبل التقييم.'],
+  tatoo:['اسأل: مكان التاتو ولونه وحجمه.','أكّد سعر إزالة التاتو وعدد الجلسات من الفرع بعد التقييم.'],
+  shafayef:['اسأل: ترطيب/توريد ولا حجم وشكل؟','اقتبس القسم المناسب؛ الدكتور يحدد الاختيار.'],
+  masameer:['اسأل: مكان المسمار، وهل بيتغيّر أو بينزف؟','وجّه لكشف قبل التسعير أو الحجز لجلسة.'],
+  tags:['اسأل: مكان الزايدة وعددها. لو بتتغير أو بتنزف وجّه للكشف.','ما تسعّرش الإزالة قبل الكشف.'],
+  ehmerar:['اسأل: الاحمرار طول الوقت ولا بييجي ويروح؟ في شعيرات ظاهرة؟','الدكتور يحدد نوع الاحمرار والجلسة المناسبة.'],
+  araq:['اسأل: التعرق في الإبط ولا الإيد أو الرجل؟','استخدم بند التعرق، مش أسعار بوتكس خطوط الوجه.'],
+  hageb:['اسأل: المقصود شكل الحاجب ولا نزول الجفن نفسه؟','وجّه لكشف، وما توعدش برفعة محددة.'],
+  nadafa:['اسأل: المطلوب ترطيب، نضارة، ولا امتلاء في منطقة؟','الأسعار حسب المنتج، والدكتور يحدد الأنسب.'],
+  ra2ba:['اسأل: الرقبة ولا الإيدين؟ جفاف، خطوط ولا ترهل؟','أكّد سعر المنطقة مع الفرع بعد الكشف.'],
+  filler:['اسأل: أنهي منطقة؟ المطلوب حجم، تحديد ولا رفع؟','اذكر العرض المناسب للمنطقة؛ اختيار النوع للدكتور.'],
+  botox:['اسأل: خطوط حركة، رفع حاجب ولا تعرق؟','افصل أسعار الأصناف عن بند التعرق؛ تحديد العلاج للدكتور.'],
+  booster:['اسأل: المطلوب ترطيب، نضارة، شد ولا منطقة العين؟','اذكر سعر المنتج المعني بعد تحديده، مش سعر واحد لكل البوستر.'],
+  stimulators:['اسأل: تحسين جودة الجلد ولا زيادة امتلاء واضحة؟','الدكتور يحدد المنتج؛ اذكر سعر الصنف المحدد من القائمة.'],
+  laser:['اسأل: ليزر لشعر، بقع، احمرار، ندبات ولا تاتو؟','اتأكد من الخدمة والفرع قبل تسعير جهاز أو جلسة.'],
+  nutrition:['اسأل: كشف أول مرة ولا متابعة؟ إيه الهدف من الموعد؟','اجمع طلب الموعد بس؛ الأخصائي يحدد الخطة.'],
+  dental:['اسأل: أنهي سن أو ضرس؟ ألم، حساسية ولا إجراء محدد؟','اذكر سعر كشف الفرع؛ تحديد العلاج بعد الكشف.']
+};
+
+function callPick(q) { callQuery.value = q; renderCall(); }
+function clearCall(focus = false) {
+  callQuery.value = '';
+  callBranch = '';
+  callDay = todayCairo();
+  callWriting = false;
+  callAnnounce.textContent = '';
+  callResult.replaceChildren();
+  if (focus) { renderCall(); window.scrollTo(0,0); callQuery.focus({preventScroll:true}); }
+}
+function callSuggestions(terms, parent) {
+  terms.forEach(([text, query]) => {
+    const b = el('button', null, text);
+    b.type = 'button';
+    b.addEventListener('click', () => callPick(query));
+    parent.append(b);
+  });
+}
+callSuggestions(CALL_SEEDS, callQuick);
+callReset.addEventListener('click', () => clearCall(true));
+function scrubContactText() {
+  const before = callQuery.value;
+  const clean = before.replace(/(?:\+?[0-9٠-٩۰-۹][().\- \t]*){8,}/gu, '').replace(/[^\s@]+@[^\s@]+\.[^\s@]+/gu, '');
+  if (clean !== before) callQuery.value = clean;
+}
+callQuery.addEventListener('input', () => { if (!callWriting) { scrubContactText(); renderCall(); } });
+callQuery.addEventListener('compositionstart', () => { callWriting = true; });
+callQuery.addEventListener('compositionend', () => { callWriting = false; scrubContactText(); renderCall(); });
+callQuery.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); scrubContactText(); renderCall(); callQuery.blur(); }
+  if (e.key === 'Escape') { e.preventDefault(); clearCall(true); }
+});
+window.addEventListener('pagehide', () => clearCall());
+window.addEventListener('pageshow', (e) => { if (e.persisted && location.hash === '#/call') renderCall(); });
+
+const CALL_HAIR_GROUP = {br3:0,br4:0,br6:0,'br6-alt':0,br8:1,br7:2};
+function callPriceText(g) {
+  if (g.quote) return g.quote
+    .replace(/ الرقم المتاح لكل منطقة هو المُدرج في الشيت\./u,'')
+    .replace(/ حسب عدد النبضات\./u,'.')
+    .replace(/ للخيارات المدرجة\./u,'.');
+  return quotedRange(g.items || []).replace(/ للخيارات المدرجة\./u,'.');
+}
+function callPriceCard(entry, data) {
+  const c=el('section','call-card call-cost');
+  c.append(el('h3',null,'السعر في نبض'));
+  const list=el('div','call-prices');
+  const filtered=entry.id==='shaar' && callBranch && callBranch in CALL_HAIR_GROUP;
+  const prices=filtered ? [data.prices[CALL_HAIR_GROUP[callBranch]]] : data.prices;
+  for(const g of prices){
+    if(!g?.quote && !g?.items?.length) continue;
+    const row=el('p','call-price');
+    row.append(el('small',null,g.label+': '),el('b',null,callPriceText(g)));
+    list.append(row);
+  }
+  c.append(list);
+  if(entry.id==='shaar') c.append(el('p','call-note','سعر النبضة مش سعر الجلسة.'));
+  return c;
+}
+function callSpecialties(h) {
+  const n=norm(h || '');
+  if(n.includes('جلديه'))return 'derma';
+  if(n.includes('تغذيه'))return 'nutrition';
+  if(n.includes('اسنان'))return 'dental';
+  if(n.includes('ليزر')||n.includes('ريموفال'))return 'hair';
+  return '';
+}
+function callScheduleRows(branch, kind){
+  const tbl=branch==='br6-alt'?EXTRA_BRANCH:homeRef(branch)?.blocks.find(b=>b.t==='t');
+  if(!tbl)return new Map();
+  const result=new Map();
+  for(const r of (tbl.rows||[])){
+    const day=norm(r[0]);
+    if(!day)continue;
+    r.slice(1).forEach((v,i)=>{
+      const text=String(v??'').trim().replace(/٨دكتوره/g,'٨ / دكتوره');
+      if(!text||/^[-_—.\s]+$/.test(text)||callSpecialties(tbl.head[i+1])!==kind)return;
+      if(!result.has(day))result.set(day,[]);
+      result.get(day).push(text);
+    });
+  }
+  return result;
+}
+function callHours(entry,data,rerender){
+  const c=el('section','call-card call-hours');
+  c.append(el('h3',null,'الدكاترة والمواعيد'));
+  const controls=el('div','call-controls');
+  const bLabel=el('label',null,'اختار الفرع');
+  const branch=el('select');
+  branch.id='callBranch';
+  branch.append(new Option('الفرع',''));
+  const hair=entry.id==='shaar';
+  for(const [id,label] of BRANCHES) if(!hair||id in CALL_HAIR_GROUP) branch.append(new Option(label,id));
+  if([...branch.options].some(o=>o.value===callBranch))branch.value=callBranch;
+  else callBranch='';
+  bLabel.append(branch); controls.append(bLabel);
+  const dLabel=el('label',null,'اليوم في القاهرة');
+  const day=el('select');
+  day.id='callDay';
+  for(const name of CALL_DAYS) day.append(new Option(name+(norm(name)===norm(todayCairo())?' · النهارده':''),name));
+  day.value=CALL_DAYS.find(d=>norm(d)===norm(callDay))||CALL_DAYS[0];
+  dLabel.append(day); controls.append(dLabel); c.append(controls);
+  branch.addEventListener('change',()=>{callBranch=branch.value;rerender('callBranch');});
+  day.addEventListener('change',()=>{callDay=day.value;rerender('callDay');});
+  if(!callBranch){c.append(el('p','call-note','اختار الفرع عشان تظهر أسماء الشيفت ومواعيد اليوم.'));return c;}
+  if(!LIB){c.append(el('p','call-note',libFailed?'جدول الفروع مش متاح دلوقتي.':'جدول الفروع بيحمّل…'));return c;}
+  const rows=callScheduleRows(callBranch,data.specialty);
+  const today=rows.get(norm(day.value))||[];
+  if(today.length){
+    const l=el('ul','call-shifts');
+    today.forEach(line=>l.append(el('li',null,line)));
+    c.append(l);
+  }else c.append(el('p','call-note',hair?'مفيش شيفت إزالة شعر مسجّل لليوم ده. أكّد الحجز مع الفرع.':'مفيش موعد مسجّل للتخصص اليوم ده في الشيت.'));
+  if(callBranch==='br6'||callBranch==='br6-alt'){
+    c.append(el('p','call-note call-caution',`مصر الجديدة: تاب «${callBranch==='br6'?'مصر الجديدة':'مصر الجديده'}». فيه نسختين؛ أكّد مع الفرع.`));
+  }else if(today.length) c.append(el('p','call-note','أكّد الساعة مع الفرع قبل الحجز.'));
+  if(rows.size){
+    const more=disclosure('باقي أيام الأسبوع','call-extra');
+    const box=el('div');
+    const list=el('ul','call-week');
+    for(const k of CALL_DAYS){
+      const shifts=rows.get(norm(k));
+      if(!shifts?.length || norm(k)===norm(day.value))continue;
+      const item=el('li'); item.append(el('strong',null,k));
+      for(const line of shifts)item.append(el('p',null,line));
+      list.append(item);
+    }
+    if(list.childElementCount){box.append(list);more.append(box);c.append(more);}
+  }
+  return c;
+}
+function renderCall(focusedControl=''){
+  if(location.hash!=='#/call')return;
+  const q=callQuery.value;
+  const nq=norm(q);
+  callResult.replaceChildren();
+  callQuick.classList.toggle('active-search',nq.length>=2);
+  if(nq.length<2){
+    callAnnounce.textContent='';
+    const empty=el('div','call-card call-empty');
+    empty.append(el('p',null,'اكتب أول كلمتين من الشكوى، أو دوس على اقتراح. سعر نبض وخطوات الرد ومواعيد الدكاترة هيظهروا هنا.'));
+    callResult.append(empty);
+    return;
+  }
+  const found=rank(q);
+  const best=found[0];
+  if(!best||best.score<8){
+    callAnnounce.textContent='الشكوى مش واضحة.';
+    const empty=el('div','call-card call-empty');
+    empty.append(el('p',null,'الشكوى مش واضحة. جرّب اسم المنطقة أو وصف المشكلة في كلمتين.'));
+    if(found.length){
+      const alt=el('div','call-alts');
+      callSuggestions(found.slice(0,3).map(({entry})=>[COMPLAINTS[entry.id]?.title||entry.title,entry.title]),alt);
+      empty.append(alt);
+    }
+    callResult.append(empty);
+    return;
+  }
+  const e=best.entry, data=COMPLAINTS[e.id];
+  if(!data)return;
+  if(e.id==='shaar'&&callBranch&&!Object.hasOwn(CALL_HAIR_GROUP,callBranch)) callBranch='';
+  const title=data.title||e.title;
+  callAnnounce.textContent='الشكوى الأقرب: '+title;
+  const grid=el('div','call-layout');
+  const overview=el('section','call-card call-overview');
+  overview.append(el('span','call-label','الشكوى الأقرب'),el('h2','call-title',title));
+  const selectedTerms=[];
+  const preferred=e.id==='cheek'?['الخد','الصدغ','جناب وشي','خدودي فاضية']:data.aliases;
+  const seen=new Set([nq,norm(title)]);
+  for(const alias of preferred){const n=norm(alias);if(seen.has(n))continue;seen.add(n);selectedTerms.push(alias);if(selectedTerms.length===4)break;}
+  const terms=el('p','call-termline');
+  terms.append(el('b',null,'كلام تاني لنفس الشكوى: '),document.createTextNode(selectedTerms.join(' · ')));
+  overview.append(terms);
+  grid.append(overview,callPriceCard(e,data));
+  const how=el('section','call-card');
+  how.append(el('h3',null,'خطوات الرد'));
+  const steps=el('ol','call-steps');
+  for(const action of (CALL_STEPS[e.id]||['اسأل عن المنطقة واللي مضايق المريضة.','أكّد الخدمة والسعر مع الفرع أو الدكتور.']))steps.append(el('li',null,action));
+  how.append(steps);
+  grid.append(how,callHours(e,data,renderCall));
+  const extra=disclosure('المعنى والتفاصيل قبل الحجز','call-extra');
+  const view=el('div');
+  view.append(el('p',null,data.definition));
+  if(data.notice)view.append(el('p',null,data.notice));
+  for(const g of data.prices){
+    if(!g.items?.length)continue;
+    const dl=el('ul','call-week');
+    for(const [name,value,marker] of g.items)dl.append(el('li',null,name+'، '+(marker==='from'?'يبدأ من ':'')+egp(value)));
+    view.append(dl);
+  }
+  const near=found.slice(1,3).filter(x=>x.score>=70 && x.score>=best.score*.65);
+  if(near.length){const alternatives=el('div','call-alts');callSuggestions(near.map(({entry})=>[COMPLAINTS[entry.id]?.title||entry.title,entry.title]),alternatives);view.append(alternatives);}
+  extra.append(view); grid.append(extra);
+  callResult.append(grid);
+  if(focusedControl)document.getElementById(focusedControl)?.focus({preventScroll:true});
 }
 
 /* ---------- router ---------- */
@@ -2234,6 +2539,8 @@ function route() {
   document.getElementById('viewRefs').classList.toggle('on', h === '#/refs');
   document.getElementById('viewCheck').classList.toggle('on', h === '#/check');
   document.getElementById('viewLib').classList.toggle('on', h === '#/lib');
+  document.getElementById('viewCall').classList.toggle('on', h === '#/call');
+  if (h === '#/call') renderCall(); else clearCall();
   if (h === '#/refs') renderRefs();
   if (h === '#/lib') renderLib();
   window.scrollTo(0, 0);
@@ -2244,7 +2551,7 @@ renderChecks();
 route();
 loadLib();
 const initial = new URLSearchParams(location.search).get('q') || '';
-if (initial) { input.value = initial; runSearch(initial); } else { renderHome(''); }
+if (initial && location.hash !== '#/call') { input.value = initial; runSearch(initial); } else { renderHome(''); }
 </script>
 </body>
 </html>
