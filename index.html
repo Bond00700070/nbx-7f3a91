@@ -211,8 +211,25 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .call-quick .finance-shortcut[aria-pressed="true"]{background:#196e5e;color:white}
 .finance-directory{border-color:#9bbdb7}.finance-directory>.finance-compare{max-height:min(60vh,650px);overflow:auto;padding-inline-end:3px}
 
+
+.pay-link{color:#0b5060!important;font-weight:700}
+#viewPay{padding:10px 0 24px}
+#viewPay h1{font-size:25px;line-height:1.2;margin:0 0 11px;color:#173840}
+.transfer-panel{border:1px solid #dbe6e7;border-radius:13px;padding:11px 12px;margin:8px 0 10px;background:#f8fcfc;color:#173840}
+.transfer-panel h2{font-size:17px;margin:0;color:#0b5060}
+.transfer-methods{padding:0;margin:7px 0;list-style:none}
+.transfer-row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #d7e6e7;padding:9px 0;min-width:0}
+.transfer-row h3{font-size:16px;margin:0;color:#123f4b}
+.transfer-payee{margin:1px 0;font-size:14px}
+.transfer-digits{display:block;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;color:#10353f;user-select:all}
+.transfer-copy,.transfer-call-toggle{min-width:44px;min-height:44px;padding:5px 10px;border:1px solid #12586a;border-radius:9px;background:#12586a;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.transfer-copy:focus-visible,.transfer-call-toggle:focus-visible{outline:2px solid #087388;outline-offset:2px}
+.transfer-status:not(:empty){font-size:13px;margin:6px 0 0;color:#1a5148}.transfer-status:empty{margin:0}
+.call-header-tools{display:flex;gap:5px;align-items:center;margin-top:3px;flex-wrap:wrap}
+.call-transfer-bar{margin:0 0 7px}.transfer-call-toggle{width:100%;background:#eff8f8;color:#104e5b;border-color:#8cbabf;text-align:center}
+
 </style>
-<!-- build:6 -->
+<!-- build:7 -->
 </head>
 <body>
 <div class="wrap">
@@ -228,7 +245,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
         </div>
       </div>
       <p class="hint" id="hint">اكتبي زي ما المريضة قالتها. تقدري تشوفي معنى الكلام، أسعار نبض ومواعيد الفروع.</p>
-      <div class="links"><a class="call-home-link" href="#/call">وضع كول سنتر</a><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
+      <div class="links"><a class="call-home-link" href="#/call">وضع كول سنتر</a><a class="pay-link" href="#/pay">الدفع</a><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
       <div class="chat" id="chat"></div>
     </div>
   </section>
@@ -242,9 +259,17 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
       <input class="call-query" id="callQuery" type="search" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="اكتب الشكوى زي ما اتقالت…" aria-describedby="callPrivacy">
       <p id="callPrivacy" class="call-privacy">اكتب الشكوى بس، من غير اسم أو رقم. اللي بتكتبه هنا مش بيتحفظ ولا بيتبعت.</p>
       <div id="callQuick" class="call-quick" aria-label="شكاوى شائعة"></div>
+      <div class="call-transfer-bar"><button type="button" class="transfer-call-toggle" id="callTransferToggle" aria-expanded="false" aria-controls="callTransferBox">بيانات التحويل</button></div>
+      <div id="callTransferBox" hidden></div>
       <p id="callAnnouncement" class="call-sr" aria-live="polite" aria-atomic="true"></p>
       <div id="callResult"></div>
     </section>
+
+  <section class="view" id="viewPay" aria-labelledby="payTitle">
+    <a class="call-back" href="#/">الصفحة الأصلية</a>
+    <h1 id="payTitle">الدفع</h1>
+    <div id="paymentOptions"></div>
+  </section>
 
   <section class="view" id="viewRefs">
     <div class="bar"><a class="back" href="#/">الأداة</a><h1>المراجع</h1></div>
@@ -2560,6 +2585,58 @@ function loadLib() {
     });
 }
 
+const TRANSFER_RECORDS=[{"method": "إنستا باي", "payee": "د علي", "number": "01111100164"}, {"method": "محفظة كاش", "payee": "محمد هشام", "number": "01026606390"}];
+/* UI template only. No account data is embedded until audience is approved. */
+function makeTransferPanel(records) {
+  const box = el('section','call-card transfer-panel');
+  box.setAttribute('aria-label','التحويل');
+  box.append(el('h2',null,'التحويل'));
+  box.append(el('p','call-note','اتأكد من الاسم اللي بيظهر في التطبيق قبل تأكيد التحويل.'));
+  const status=el('p','transfer-status');
+  status.setAttribute('role','status');
+  status.setAttribute('aria-live','polite');
+  const list=el('ul','transfer-methods');
+  for (const {method,payee,number} of records) {
+    const item=el('li','transfer-row');
+    const left=el('div');
+    left.append(el('h3',null,method),el('p','transfer-payee','باسم '+payee));
+    const digits=el('bdi','transfer-digits',number);
+    digits.dir='ltr';
+    left.append(digits);
+    const copy=el('button','transfer-copy','نسخ الرقم');
+    copy.type='button';
+    copy.setAttribute('aria-label','نسخ رقم '+method);
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(number);
+        status.textContent='تم نسخ رقم '+method+'.';
+      } catch {
+        const range=document.createRange();
+        range.selectNodeContents(digits);
+        const selection=window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent='النسخ التلقائي مش متاح. ظلّل الرقم أو اضغط عليه مطوّلًا وانسخه.';
+      }
+    });
+    item.append(left,copy);
+    list.append(item);
+  }
+  box.append(list,status);
+  return box;
+}
+
+const paymentOptions=document.getElementById('paymentOptions');
+const callTransferBox=document.getElementById('callTransferBox');
+const callTransferToggle=document.getElementById('callTransferToggle');
+function displayTransferBox(open){
+  callTransferBox.hidden=!open;
+  callTransferToggle.setAttribute('aria-expanded',String(open));
+  callTransferBox.replaceChildren();
+  if(open)callTransferBox.append(makeTransferPanel(TRANSFER_RECORDS));
+}
+callTransferToggle.addEventListener('click',()=>displayTransferBox(callTransferBox.hidden));
+
 /* Call mode: all search, result and selection state stays in this page's memory. */
 const callQuery = document.getElementById('callQuery');
 const callResult = document.getElementById('callResult');
@@ -2612,6 +2689,7 @@ const CALL_STEPS = {
 function callPick(q) { callQuery.value = q; renderCall(); }
 function clearCall(focus = false) {
   callQuery.value = '';
+  displayTransferBox(false);
   callBranch = '';
   callDay = todayCairo();
   callWriting = false;
@@ -2840,6 +2918,8 @@ function route() {
   document.getElementById('viewCheck').classList.toggle('on', h === '#/check');
   document.getElementById('viewLib').classList.toggle('on', h === '#/lib');
   document.getElementById('viewCall').classList.toggle('on', h === '#/call');
+  document.getElementById('viewPay').classList.toggle('on', h === '#/pay');
+  if (h === '#/pay') paymentOptions.replaceChildren(makeTransferPanel(TRANSFER_RECORDS)); else paymentOptions.replaceChildren();
   if (h === '#/call') renderCall(); else clearCall();
   if (h === '#/refs') renderRefs();
   if (h === '#/lib') renderLib();
