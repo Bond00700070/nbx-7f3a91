@@ -240,7 +240,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .stages-list li{margin:3px 0;overflow-wrap:anywhere}
 .stages-list b{color:#0b5060}
 </style>
-<!-- build:9 -->
+<!-- build:10 -->
 </head>
 <body>
 <div class="wrap">
@@ -1813,7 +1813,34 @@ const FINANCE_KEYS = {
  ]
 };
 const FINANCE_NONE = 'مفيش تقسيط مسجّل في الشيت';
+const FINANCE_MIN = 3000;
+const FINANCE_ASK = 'متاح تقسيط — اسأل الفرع عن المبلغ';
+const FINANCE_BELOW = 'مفيش تقسيط — أقل من ٣٬٠٠٠ جنيه';
+const FINANCE_RULE = 'التقسيط للأصناف من ٣٬٠٠٠ جنيه وأكتر؛ اللي تحتها مفيش تقسيط.';
 const FINANCE_ENDO = /تحديد (?:ال)?منطقة/;
+function financeCash(text){
+  const n=financeNumber(text);
+  if(n)return n;
+  const all=String(text??'').match(/[٠-٩۰-۹0-9][٠-٩۰-۹0-9٬,]*/g);
+  if(!all)return null;
+  const vals=all.map(financeNumber).filter(v=>v!=null);
+  return vals.length?Math.max(...vals):null;
+}
+function financeDecision(row){
+  const cash=financeCash(row.cash);
+  if(cash==null)return {kind:'unknown'};
+  if(cash<FINANCE_MIN)return {kind:'none'};
+  if(row.amount!=null)return {kind:'amount',amount:row.amount};
+  return {kind:'ask'};
+}
+function financeLabel(row){
+  if(row.note)return row.note;
+  const d=financeDecision(row);
+  if(d.kind==='amount')return egp(d.amount);
+  if(d.kind==='ask')return FINANCE_ASK;
+  if(d.kind==='none')return FINANCE_BELOW;
+  return FINANCE_NONE;
+}
 function financeNumber(s) {
   const arabic='٠١٢٣٤٥٦٧٨٩', persian='۰۱۲۳۴۵۶۷۸۹';
   const v=String(s??'').trim().replace(/[٠-٩۰-۹]/g,c=>String(Math.max(arabic.indexOf(c),persian.indexOf(c))))
@@ -1860,14 +1887,17 @@ function pickFinanceRows(group, source) {
 }
 function financeSummary(group,source){
   if(!LIB)return libFailed?'التقسيط: مرجع الأسعار مش متاح دلوقتي.':'التقسيط: الأسعار بتحمّل…';
-  let rows=pickFinanceRows(group,source);
-  if(rows.some(r=>r.note))return 'التقسيط: '+rows.find(r=>r.note).note;
-  const known=rows.filter(r=>r.amount!=null);
-  if(!known.length)return 'التقسيط: '+FINANCE_NONE+'.';
-  if(group.label==='الترطيب: Lip Booster')return 'التقسيط: باشيو '+egp(known[0].amount)+'؛ باقي الخيارات مفيش تقسيط مسجّل.';
-  const lo=Math.min(...known.map(r=>r.amount)),hi=Math.max(...known.map(r=>r.amount));
-  const main='التقسيط: '+(lo===hi?egp(lo):'من '+egp(lo)+' إلى '+egp(hi));
-  return rows.length===known.length?main+'.':main+' للأصناف المسجّلة؛ الباقي مفيش تقسيط مسجّل.';
+  const rows=pickFinanceRows(group,source).map(r=>({r,d:financeDecision(r)}));
+  const amounts=rows.filter(x=>x.d.kind==='amount').map(x=>x.d.amount);
+  const ask=rows.some(x=>x.d.kind==='ask'||x.r.note);
+  const below=rows.some(x=>x.d.kind==='none');
+  const unknown=rows.some(x=>x.d.kind==='unknown');
+  const parts=[];
+  if(amounts.length){const lo=Math.min(...amounts),hi=Math.max(...amounts);parts.push(lo===hi?egp(lo):'من '+egp(lo)+' إلى '+egp(hi));}
+  if(ask)parts.push('متاح تقسيط للأصناف ٣٬٠٠٠ جنيه أو أكتر — اسأل الفرع عن المبلغ');
+  if(below)parts.push('مفيش تقسيط تحت ٣٬٠٠٠ جنيه');
+  if(!parts.length)parts.push(unknown?'مش مسجّل':'مفيش تقسيط');
+  return 'التقسيط: '+parts.join(' · ')+'.';
 }
 function financeRowsNode(rows, includeNames=true){
   const list=el('ul','finance-compare');
@@ -1876,7 +1906,7 @@ function financeRowsNode(rows, includeNames=true){
     if(includeNames&&row.name!=='التقسيط')item.append(el('strong','finance-service',row.name));
     const pair=el('div','finance-pair');
     const cash=el('span',null); cash.append(el('b',null,'النقدي: '),document.createTextNode(row.cash));
-    const fin=el('span','finance-value'); fin.append(el('b',null,'التقسيط: '),document.createTextNode(row.note||(row.amount!=null?egp(row.amount):FINANCE_NONE)));
+    const fin=el('span','finance-value'); fin.append(el('b',null,'التقسيط: '),document.createTextNode(financeLabel(row)));
     pair.append(cash,fin); item.append(pair); list.append(item);
   }
   return list;
@@ -1885,9 +1915,9 @@ function financeCashLabel(v){const n=financeNumber(v);return n?egp(n):v;}
 function financeDirectory(){
  const box=el('section','call-card finance-directory');
  box.append(el('h3',null,'سعر التقسيط في نبض'));
- box.append(el('p','call-note','السعر الإجمالي في الشيت، مش القسط الشهري. اكتب الشكوى أو اسم الخدمة عشان تعرض الاختيارات المرتبطة بيها.'));
+ box.append(el('p','call-note','السعر الإجمالي في الشيت، مش القسط الشهري. '+FINANCE_RULE+' اكتب الشكوى أو اسم الخدمة عشان تعرض الاختيارات المرتبطة بيها.'));
  if(!LIB){box.append(el('p','call-note',libFailed?'مرجع الأسعار مش متاح دلوقتي.':'الأسعار بتحمّل…'));return box;}
- const all=financeSource().filter(r=>r.installment||FINANCE_ENDO.test(r.sourceNote));
+ const all=financeSource().filter(r=>{const c=financeCash(r.cash);return c!=null&&c>=FINANCE_MIN;});
  const list=financeRowsNode(all.map(r=>({name:r.name,cash:financeCashLabel(r.cash),amount:r.installment,note:FINANCE_ENDO.test(r.sourceNote)?r.sourceNote:''})));
  box.append(list);
  return box;
@@ -1897,7 +1927,7 @@ function complaintPrices(data) {
   const box = el('section', 'complaint-panel quote-panel');
   box.append(el('h2', null, 'أسعار نبض حسب الحالة'));
   const finance=financeSource();
-  box.append(el('p', 'complaint-note', 'دي أسعار الخدمات المدرجة، مش تكلفة الخطة كاملة. الدكتور يحدد الإجراء، والفرع يؤكد السعر ووحدة الحساب قبل الحجز.'));
+  box.append(el('p', 'complaint-note', 'دي أسعار الخدمات المدرجة، مش تكلفة الخطة كاملة. الدكتور يحدد الإجراء، والفرع يؤكد السعر ووحدة الحساب قبل الحجز. '+FINANCE_RULE));
   for (const group of data.prices) {
     const item = el('div', 'complaint-group');
     item.append(el('h3', null, group.label));
@@ -2837,7 +2867,7 @@ function callPriceCard(entry, data, showFinance) {
   }
   if(!list.childElementCount) return null;
   c.append(list);
-  if(showFinance)c.append(el('p','call-note','التقسيط سعر إجمالي من الشيت، مش مبلغ قسط شهري.'));
+  if(showFinance)c.append(el('p','call-note','التقسيط سعر إجمالي من الشيت، مش مبلغ قسط شهري. '+FINANCE_RULE));
   if(entry.id==='shaar') c.append(el('p','call-note','سعر النبضة مش سعر الجلسة.'));
   return c;
 }
