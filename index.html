@@ -234,8 +234,13 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .booking-steps li{margin:2px 0;overflow-wrap:anywhere}
 .booking-warn{font-size:13px;line-height:1.6;margin:4px 0 0;background:#fdf4e3;border-radius:9px;color:#674a1c;padding:7px 9px}
 #callBooking{margin:0 0 7px}
+
+.stages-panel h2,.stages-panel h3{margin:0 0 4px}
+.stages-list{margin:5px 0 0;padding-inline-start:22px;font-size:14px;line-height:1.6}
+.stages-list li{margin:3px 0;overflow-wrap:anywhere}
+.stages-list b{color:#0b5060}
 </style>
-<!-- build:8 -->
+<!-- build:9 -->
 </head>
 <body>
 <div class="wrap">
@@ -513,8 +518,8 @@ const COMPLAINTS = {
     "specialty": "hair"
   },
   "bshara": {
-    "title": "تنظيف البشرة",
-    "definition": "تنظيف البشرة بيتم بنفس جهاز إزالة الشعر، والجهاز متاح في كل الفروع ما عدا التجمع الخامس. السعر مش مدرج في جداول نبض، فبيتأكد من الفرع قبل الحجز.",
+    "title": "تنظيف البشرة (هيدروفيشيال)",
+    "definition": "تنظيف البشرة في نبض هو هيدروفيشيال (HydraFacial) على سبع مراحل، والجهاز متاح في كل الفروع ما عدا التجمع الخامس.",
     "aliases": [
       "تنظيف بشرة",
       "تنضيف بشرة",
@@ -525,10 +530,30 @@ const COMPLAINTS = {
       "تنظيف الوجه",
       "تنضيف الوجه",
       "تنظيف بشرة بجهاز",
-      "تنضيف بشرة بجهاز"
+      "تنضيف بشرة بجهاز",
+      "هيدروفيشيال",
+      "هيدروفيشال",
+      "هيدرا فيشيال",
+      "هيدرافيشيال",
+      "hydrafacial",
+      "تنظيف بشرة بجهاز هيدروفيشيال"
     ],
-    "prices": [],
-    "notice": "السعر مش مسجل في المراجع، فمتقولش سعر من غير ما يتأكد من الفرع.",
+    "prices": [
+      {
+        "label": "هيدروفيشيال — سبع مراحل",
+        "quote": "٤٥٠ جنيه."
+      }
+    ],
+    "stages": [
+      ["تنظيف", "إزالة الدهون والشوائب."],
+      ["تقشير", "إزالة الخلايا الميتة."],
+      ["تنظيف عميق", "سحب الدهون والرؤوس السوداء."],
+      ["تنظيم الدهون", "تقليل الـSebum وتنظيف المسام."],
+      ["ترطيب وتغذية", "إدخال مواد مرطبة ومغذية."],
+      ["إدخال السيرومات", "توصيل الـActive ingredients بعمق أكبر."],
+      ["شد وتهدئة", "Microcurrent + تبريد لتهدئة وشد البشرة."]
+    ],
+    "notice": "",
     "specialty": "hair"
   },
   "taga3eed": {
@@ -2157,6 +2182,7 @@ function answer(entry) {
     box.append(termPanel(data, entry.title));
     if (BOOKING_IDS.has(entry.id)) box.append(bookingPanel('complaint-panel'));
     if (data.prices?.length) box.append(complaintPrices(data));
+    if (data.stages?.length) box.append(stagesPanel(data.stages, 'complaint-panel'));
     if (data.specialty) box.append(schedulePanel(data.specialty));
     if (data.link) box.append(homeCatalogue(data.link));
   }
@@ -2692,7 +2718,7 @@ const CALL_STEPS = {
   nadabat:['اسأل: الأثر حفرة في الجلد ولا بقعة لونها غامق؟','الكشف يحدد نوع الجهاز أو الخدمة وعدد الجلسات.'],
   tasalut:['اسأل: التساقط زاد ولا في فراغات أو قلة كثافة؟','وجّه لجلدية، مش إزالة الشعر بالليزر.'],
   shaar:['اسأل: أنهي منطقة، وأنهي فرع؟','اقتبس حسب وحدة الفرع: نبضة أو باكدج أو منطقة. أكّد الموعد مع الفرع.'],
-  bshara:['اسأل: تنظيف بشرة ولا إزالة شعر؟','خد الاسم ورقم التليفون والرقم اللي بتتكلم منه، وانشرهم في جروب الواتساب.','أكّد إن الفرع مش التجمع الخامس.'],
+  bshara:['اسأل: تنظيف بشرة (هيدروفيشيال) ولا إزالة شعر؟','اشرح السبع مراحل بسرعة لو المريضة سألت، والسعر ٤٥٠ جنيه.','خد الاسم ورقم التليفون والرقم اللي بتتكلم منه، وانشرهم في جروب الواتساب.','أكّد إن الفرع مش التجمع الخامس.'],
   taga3eed:['اسأل: الخط ظاهر مع الحركة بس ولا وهو ثابت؟','الدكتور يحدد الأنسب؛ الأسعار حسب المنتج والمنطقة.'],
   halat:['اسأل: اللي باين لون، تجويف، ولا انتفاخ؟','احجز كشف؛ كل سبب له اختيار مختلف.'],
   tarahol:['اسأل: أنهي منطقة؟ ترهل ولا نقص امتلاء أو لغد؟','فرّق بين سعر الترا فورمر وسعر اندوليفت؛ الدكتور يحدد الاختيار.'],
@@ -2763,6 +2789,19 @@ const BOOKING_STEPS = [
   'خد الرقم اللي هي بتتكلم منه دلوقتي.',
   'بعد المكالمة، اكتب الاسم والرقمين في جروب الواتساب.'
 ];
+function stagesPanel(stages, cls){
+  if(!stages?.length) return null;
+  const box=el('section',cls+' stages-panel');
+  box.append(el(cls==='call-card'?'h3':'h2',null,'مراحل هيدروفيشيال ('+stages.length+' مراحل)'));
+  const list=el('ol','stages-list');
+  for(const [name,desc] of stages){
+    const li=el('li');
+    li.append(el('b',null,name),document.createTextNode(' — '+desc));
+    list.append(li);
+  }
+  box.append(list);
+  return box;
+}
 function bookingPanel(cls){
   const box=el('section',cls+' booking-panel');
   box.append(el('h2',null,'حجز إزالة الشعر وتنظيف البشرة'));
@@ -2786,8 +2825,8 @@ function callPriceCard(entry, data, showFinance) {
   c.append(el('h3',null,showFinance?'النقدي والتقسيط في نبض':'السعر في نبض'));
   const finance=financeSource();
   const list=el('div','call-prices');
-  const filtered=BOOKING_IDS.has(entry.id) && callBranch && callBranch in CALL_HAIR_GROUP;
-  const prices=filtered ? [data.prices[CALL_HAIR_GROUP[callBranch]]] : data.prices;
+  const group=BOOKING_IDS.has(entry.id) && callBranch && callBranch in CALL_HAIR_GROUP ? CALL_HAIR_GROUP[callBranch] : null;
+  const prices=group!=null && data.prices[group] ? [data.prices[group]] : data.prices;
   for(const g of prices){
     if(!g?.quote && !g?.items?.length) continue;
     const row=el('p','call-price');
@@ -2938,6 +2977,8 @@ function renderCall(focusedControl=''){
   grid.append(overview);
   const cost=callPriceCard(e,data,showFinance);
   if(cost)grid.append(cost);
+  const stageCard=stagesPanel(data.stages,'call-card');
+  if(stageCard)grid.append(stageCard);
   const how=el('section','call-card');
   how.append(el('h3',null,'خطوات الرد'));
   const steps=el('ol','call-steps');
