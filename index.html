@@ -260,7 +260,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .dental-sub{color:#5c7075;font-size:12px;line-height:1.5}
 .dental-jump{color:#0b57a4;text-decoration:underline}
 </style>
-<!-- build:13 -->
+<!-- build:14 -->
 </head>
 <body>
 <div class="wrap">
@@ -2160,10 +2160,7 @@ function homeCatalogue(recommended) {
       if (id === recommended) sub.open = true;
       const body = el('div', 'libbody');
       for (const b of s.blocks || []) {
-        if (id === 'pr11' && b.title === 'ملاحظة الخصم') continue;
-        if (id === 'pr3' && b.t === 'p' && b.x.includes('المستهلكات')) {
-          body.append(el('p', null, 'الأسعار الأساسية والعروض والتقسيط للأصناف المدرجة. تحديثات حسين معروضة بجانب الخدمات المعنية.'));
-        } else body.append(libNode(b));
+        body.append(libNode(b));
       }
       sub.append(body);
       box.append(sub);
