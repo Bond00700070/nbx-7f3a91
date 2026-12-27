@@ -228,8 +228,14 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .call-header-tools{display:flex;gap:5px;align-items:center;margin-top:3px;flex-wrap:wrap}
 .call-transfer-bar{margin:0 0 7px}.transfer-call-toggle{width:100%;background:#eff8f8;color:#104e5b;border-color:#8cbabf;text-align:center}
 
+
+.booking-panel h2{margin:0 0 4px}
+.booking-steps{margin:5px 0 6px;padding-inline-start:22px;font-size:14px;line-height:1.65}
+.booking-steps li{margin:2px 0;overflow-wrap:anywhere}
+.booking-warn{font-size:13px;line-height:1.6;margin:4px 0 0;background:#fdf4e3;border-radius:9px;color:#674a1c;padding:7px 9px}
+#callBooking{margin:0 0 7px}
 </style>
-<!-- build:7 -->
+<!-- build:8 -->
 </head>
 <body>
 <div class="wrap">
@@ -261,6 +267,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
       <div id="callQuick" class="call-quick" aria-label="شكاوى شائعة"></div>
       <div class="call-transfer-bar"><button type="button" class="transfer-call-toggle" id="callTransferToggle" aria-expanded="false" aria-controls="callTransferBox">بيانات التحويل</button></div>
       <div id="callTransferBox" hidden></div>
+      <div id="callBooking"></div>
       <p id="callAnnouncement" class="call-sr" aria-live="polite" aria-atomic="true"></p>
       <div id="callResult"></div>
     </section>
@@ -503,6 +510,25 @@ const COMPLAINTS = {
     ],
     "notice": "سعر النبضة مش سعر الجلسة. التسعير بالمنطقة أو عدد النبضات حسب الفرع.",
     "link": "pr6",
+    "specialty": "hair"
+  },
+  "bshara": {
+    "title": "تنظيف البشرة",
+    "definition": "تنظيف البشرة بيتم بنفس جهاز إزالة الشعر، والجهاز متاح في كل الفروع ما عدا التجمع الخامس. السعر مش مدرج في جداول نبض، فبيتأكد من الفرع قبل الحجز.",
+    "aliases": [
+      "تنظيف بشرة",
+      "تنضيف بشرة",
+      "تنظيف البشره",
+      "تنضيف البشره",
+      "تنظيف الوش",
+      "تنضيف الوش",
+      "تنظيف الوجه",
+      "تنضيف الوجه",
+      "تنظيف بشرة بجهاز",
+      "تنضيف بشرة بجهاز"
+    ],
+    "prices": [],
+    "notice": "السعر مش مسجل في المراجع، فمتقولش سعر من غير ما يتأكد من الفرع.",
     "specialty": "hair"
   },
   "taga3eed": {
@@ -2128,7 +2154,11 @@ function answer(entry) {
   lead.append(el('b', null, data?.title || entry.title));
   box.append(lead);
   if (data) {
-    box.append(termPanel(data, entry.title), complaintPrices(data), schedulePanel(data.specialty), homeCatalogue(data.link));
+    box.append(termPanel(data, entry.title));
+    if (BOOKING_IDS.has(entry.id)) box.append(bookingPanel('complaint-panel'));
+    if (data.prices?.length) box.append(complaintPrices(data));
+    if (data.specialty) box.append(schedulePanel(data.specialty));
+    if (data.link) box.append(homeCatalogue(data.link));
   }
   if (!entry.warn && !entry.opts?.length && !entry.say) return box;
   const legacy = disclosure('ملاحظات المرجع السابقة وخيارات يناقشها الدكتور');
@@ -2653,7 +2683,7 @@ const callFinancePrompt=el('button','finance-shortcut','تقسيط؟');
 callFinancePrompt.type='button';
 callFinancePrompt.setAttribute('aria-pressed','false');
 callFinancePrompt.addEventListener('click',()=>{callFinancing=!callFinancing;renderCall();});
-const CALL_SEEDS = [['خدودي','خدودي'],['بقع في وشي','بقع في وشي'],['شعر زيادة','شعر زيادة'],['لغد','لغد'],['هالات','سواد تحت عيني']];
+const CALL_SEEDS = [['خدودي','خدودي'],['بقع في وشي','بقع في وشي'],['شعر زيادة','شعر زيادة'],['لغد','لغد'],['هالات','سواد تحت عيني'],['تنظيف بشرة','تنظيف بشرة']];
 const CALL_STEPS = {
   cheek:['اسأل: الخد ولا الصدغ؟ حفر، لون، ترهل ولا نقص امتلاء؟','لو السؤال عن فيلر، فرّق بين سعر الخد وعرض الصدغ. الكشف يحدد الإجراء.'],
   kalf:['اسأل: البقع من إمتى؟ في الخدود أو الجبهة؟','الكشف يفرّق بين الكلف وأنواع التصبغ قبل اختيار الجلسة.'],
@@ -2662,6 +2692,7 @@ const CALL_STEPS = {
   nadabat:['اسأل: الأثر حفرة في الجلد ولا بقعة لونها غامق؟','الكشف يحدد نوع الجهاز أو الخدمة وعدد الجلسات.'],
   tasalut:['اسأل: التساقط زاد ولا في فراغات أو قلة كثافة؟','وجّه لجلدية، مش إزالة الشعر بالليزر.'],
   shaar:['اسأل: أنهي منطقة، وأنهي فرع؟','اقتبس حسب وحدة الفرع: نبضة أو باكدج أو منطقة. أكّد الموعد مع الفرع.'],
+  bshara:['اسأل: تنظيف بشرة ولا إزالة شعر؟','خد الاسم ورقم التليفون والرقم اللي بتتكلم منه، وانشرهم في جروب الواتساب.','أكّد إن الفرع مش التجمع الخامس.'],
   taga3eed:['اسأل: الخط ظاهر مع الحركة بس ولا وهو ثابت؟','الدكتور يحدد الأنسب؛ الأسعار حسب المنتج والمنطقة.'],
   halat:['اسأل: اللي باين لون، تجويف، ولا انتفاخ؟','احجز كشف؛ كل سبب له اختيار مختلف.'],
   tarahol:['اسأل: أنهي منطقة؟ ترهل ولا نقص امتلاء أو لغد؟','فرّق بين سعر الترا فورمر وسعر اندوليفت؛ الدكتور يحدد الاختيار.'],
@@ -2725,6 +2756,23 @@ callQuery.addEventListener('keydown', (e) => {
 window.addEventListener('pagehide', () => clearCall());
 window.addEventListener('pageshow', (e) => { if (e.persisted && location.hash === '#/call') renderCall(); });
 
+const BOOKING_IDS = new Set(['shaar','bshara']);
+const BOOKING_STEPS = [
+  'خد اسم المريضة بالكامل.',
+  'خد رقم التليفون.',
+  'خد الرقم اللي هي بتتكلم منه دلوقتي.',
+  'بعد المكالمة، اكتب الاسم والرقمين في جروب الواتساب.'
+];
+function bookingPanel(cls){
+  const box=el('section',cls+' booking-panel');
+  box.append(el('h2',null,'حجز إزالة الشعر وتنظيف البشرة'));
+  const steps=el('ol','booking-steps');
+  for(const t of BOOKING_STEPS)steps.append(el('li',null,t));
+  box.append(steps);
+  box.append(el('p','booking-warn','الجهاز متاح في كل الفروع ما عدا التجمع الخامس.'));
+  return box;
+}
+document.getElementById('callBooking').append(bookingPanel('call-card'));
 const CALL_HAIR_GROUP = {br3:0,br4:0,br6:0,'br6-alt':0,br8:1,br7:2};
 function callPriceText(g) {
   if (g.quote) return g.quote
@@ -2738,7 +2786,7 @@ function callPriceCard(entry, data, showFinance) {
   c.append(el('h3',null,showFinance?'النقدي والتقسيط في نبض':'السعر في نبض'));
   const finance=financeSource();
   const list=el('div','call-prices');
-  const filtered=entry.id==='shaar' && callBranch && callBranch in CALL_HAIR_GROUP;
+  const filtered=BOOKING_IDS.has(entry.id) && callBranch && callBranch in CALL_HAIR_GROUP;
   const prices=filtered ? [data.prices[CALL_HAIR_GROUP[callBranch]]] : data.prices;
   for(const g of prices){
     if(!g?.quote && !g?.items?.length) continue;
@@ -2748,6 +2796,7 @@ function callPriceCard(entry, data, showFinance) {
     list.append(el('p','finance-inline',financeSummary(g,finance)));
     if(showFinance&&LIB&&(g.items?.length||g.label==='الترطيب: Lip Booster'))list.append(financeRowsNode(pickFinanceRows(g,finance)));
   }
+  if(!list.childElementCount) return null;
   c.append(list);
   if(showFinance)c.append(el('p','call-note','التقسيط سعر إجمالي من الشيت، مش مبلغ قسط شهري.'));
   if(entry.id==='shaar') c.append(el('p','call-note','سعر النبضة مش سعر الجلسة.'));
@@ -2785,7 +2834,7 @@ function callHours(entry,data,rerender){
   const branch=el('select');
   branch.id='callBranch';
   branch.append(new Option('الفرع',''));
-  const hair=entry.id==='shaar';
+  const hair=BOOKING_IDS.has(entry.id);
   for(const [id,label] of BRANCHES) if(!hair||id in CALL_HAIR_GROUP) branch.append(new Option(label,id));
   if([...branch.options].some(o=>o.value===callBranch))branch.value=callBranch;
   else callBranch='';
@@ -2873,7 +2922,7 @@ function renderCall(focusedControl=''){
   }
   const e=best.entry, data=COMPLAINTS[e.id];
   if(!data)return;
-  if(e.id==='shaar'&&callBranch&&!Object.hasOwn(CALL_HAIR_GROUP,callBranch)) callBranch='';
+  if(BOOKING_IDS.has(e.id)&&callBranch&&!Object.hasOwn(CALL_HAIR_GROUP,callBranch)) callBranch='';
   const title=data.title||e.title;
   callAnnounce.textContent='الشكوى الأقرب: '+title;
   const grid=el('div','call-layout');
@@ -2886,7 +2935,9 @@ function renderCall(focusedControl=''){
   const terms=el('p','call-termline');
   terms.append(el('b',null,'كلام تاني لنفس الشكوى: '),document.createTextNode(selectedTerms.join(' · ')));
   overview.append(terms);
-  grid.append(overview,callPriceCard(e,data,showFinance));
+  grid.append(overview);
+  const cost=callPriceCard(e,data,showFinance);
+  if(cost)grid.append(cost);
   const how=el('section','call-card');
   how.append(el('h3',null,'خطوات الرد'));
   const steps=el('ol','call-steps');
