@@ -239,8 +239,28 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .stages-list{margin:5px 0 0;padding-inline-start:22px;font-size:14px;line-height:1.6}
 .stages-list li{margin:3px 0;overflow-wrap:anywhere}
 .stages-list b{color:#0b5060}
+
+.dental-link{color:#0b5060!important;font-weight:700}
+#viewDental{padding:10px 0 24px}
+#viewDental h1{font-size:25px;line-height:1.2;margin:0 0 10px;color:#173840}
+.dental-card{border:1px solid #dbe6e7;border-radius:13px;padding:11px 12px;margin:8px 0;background:#fff;color:#173840}
+.dental-card h2{font-size:17px;margin:0 0 6px;color:#0b5060}
+.dental-note{font-size:13px;line-height:1.6;color:#54666a;margin:6px 0 0}
+.dental-warn{font-size:13px;line-height:1.6;margin:7px 0 0;background:#fdf4e3;border-radius:9px;color:#674a1c;padding:7px 9px}
+.dental-places{display:grid;gap:6px;margin:6px 0 0}
+.dental-place{display:grid;gap:2px;border-top:1px solid #e7eeee;padding:7px 0 5px;font-size:14px}
+.dental-place b{color:#123f4b;font-size:15px}
+.dental-exam{font-weight:650;color:#0b5060}
+.dental-doc{color:#43585d;font-size:13px;line-height:1.5}
+.dental-row{display:grid;gap:3px;border-top:1px solid #e7eeee;padding:8px 0;font-size:14px}
+.dental-row b{font-weight:620;color:#173840;overflow-wrap:anywhere}
+.dental-meta{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+.dental-price{color:#123f4b;font-weight:650;font-size:15px}
+.dental-fin{font-size:12px;border-radius:8px;padding:2px 7px;background:#f2f8f8;color:#0b5060;border:1px solid #dbe6e7}
+.dental-sub{color:#5c7075;font-size:12px;line-height:1.5}
+.dental-jump{color:#0b57a4;text-decoration:underline}
 </style>
-<!-- build:10 -->
+<!-- build:11 -->
 </head>
 <body>
 <div class="wrap">
@@ -256,7 +276,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
         </div>
       </div>
       <p class="hint" id="hint">اكتبي زي ما المريضة قالتها. تقدري تشوفي معنى الكلام، أسعار نبض ومواعيد الفروع.</p>
-      <div class="links"><a class="call-home-link" href="#/call">وضع كول سنتر</a><a class="pay-link" href="#/pay">الدفع</a><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
+      <div class="links"><a class="call-home-link" href="#/call">وضع كول سنتر</a><a class="pay-link" href="#/pay">الدفع</a><a class="dental-link" href="#/dental">كشف الأسنان</a><a href="#/lib">المكتبة المرجعية</a><a href="#/refs">المراجع</a><a href="#/check">محتاج تأكيد</a></div>
       <div class="chat" id="chat"></div>
     </div>
   </section>
@@ -276,6 +296,12 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
       <p id="callAnnouncement" class="call-sr" aria-live="polite" aria-atomic="true"></p>
       <div id="callResult"></div>
     </section>
+
+  <section class="view" id="viewDental" aria-labelledby="dentalTitle">
+    <a class="call-back" href="#/">الصفحة الأصلية</a>
+    <h1 id="dentalTitle">كشف الأسنان</h1>
+    <div id="dentalBody"></div>
+  </section>
 
   <section class="view" id="viewPay" aria-labelledby="payTitle">
     <a class="call-back" href="#/">الصفحة الأصلية</a>
@@ -1812,6 +1838,54 @@ const FINANCE_KEYS = {
   "باشيو"
  ]
 };
+const DENTAL = {"places": [{"branch": "المهندسين", "exam": "٢٠٠ جنيه", "doctors": "د. أحمد خيري — الثلاثاء والخميس من ٤ لـ ٩"}, {"branch": "مصر الجديدة", "exam": "٢٠٠ جنيه", "doctors": "د. أحمد خيري — الأحد من ٥ لـ ٨"}, {"branch": "الإسكندرية", "exam": "٢٥٠ جنيه", "doctors": "د. عمرو الدرعة — الأحد والاثنين والثلاثاء"}, {"branch": "طنطا", "exam": "٢٥٠ جنيه", "doctors": "د. عمرو الدرعة — السبت والأحد والأربعاء والخميس"}], "absent": ["الشيخ زايد", "التجمع الخامس"], "examNote": "كشف طنطا والإسكندرية ٢٥٠ جنيه بدلًا من ٣٠٠، وبيسمح بدخول المريض ٦ شهور من تاريخ الكشف من غير تجديد.", "groups": [{"title": "أسعار الأسنان — القاهرة", "cols": ["الخدمة", "السعر الأساسي", "العرض"], "priceCol": 2, "rows": [["الكشف", "٢٠٠", "٢٠٠"], ["تنظيف جير", "٦٠٠", "٥٥٠"], ["تنظيف جير وتلميع", "٧٠٠", "٦٥٠"], ["خلع عادي", "٥٠٠", "٤٥٠"], ["خلع جراحي", "١٠٠٠ يبدأ من", "يبدا من ٨٠٠"], ["حشو ابيض عادي", "٨٠٠", "٧٠٠"], ["حشو عصب اطفال", "٨٠٠", "٧٠٠"], ["حشو عصب", "١٨٠٠", "١٤٠٠"], ["طربوش بورسلين", "١٦٠٠", "١٥٠٠"], ["طربوش زركنيوم", "٣٠٠٠", "٢٧٠٠"], ["طربوش اي ماكس", "٣٥٠٠", "٣٠٠٠"], ["فينير", "٣٥٠٠", "٣٠٠٠"], ["تبيض بالليزر", "٤٠٠٠", "٣١٠٠"], ["التقويم", "يبدأ من ٢٥٠٠٠", "يبدا من ٢٢٠٠٠"], ["زرعه سويسري", "٩٠٠٠", "٨٠٠٠"], ["زرعه اميركي", "١٢٠٠٠", "١١٥٠٠"], ["دعامه", "٣٥٠", ""], ["هوليود سمايل متحركه فكين", "٦٥٠٠", ""], ["تركيبه متحركه فكين", "٩٠٠٠", ""]]}, {"title": "أسعار الأسنان — طنطا والإسكندرية", "cols": ["الخدمة", "السعر", "ملاحظات"], "priceCol": 1, "rows": [["الكشف", "٢٥٠", "بدلا من ٣٠٠ ( يسمح بدخول المريض ٦ شهور من تاريخه دون تجديد ) ."], ["تنظيف جير وتلميع", "من ٧٠٠ الي ١٠٠٠", "حسب الحاله وعدد الجلسات"], ["ستراس اسنان", "٤٠٠", "الحالات المتقدمه تزيد تبعا لتنظيف الجير"], ["تنظيف وتلميع استراس", "١٠٠٠", ""], ["خلع عادي", "٦٠٠", "ويزيد حسب الحاله"], ["خلع جراحي", "يبداء من ٩٠٠", ""], ["خلع عقل", "يبداء من ٩٠٠", ""], ["خلع ضرس عقل مدفون", "يبداء من ١٦٠٠", ""], ["حشو ابيض ليزر ( كمبوزيت )", "من ١٢٠٠ الي ١٦٠٠", ""], ["حشو ابيض تجميلي ( كمبوزيت فينير )", "١٨٠٠", ""], ["حشو عصب اطفال", "من ٢٠٠٠ الي ٢٨٠٠", "حسب عدد القنوات - شامل الاشعه وتقفيل الضرس حشو عادي"], ["حشو عصب", "من ٣٠٠٠ الي ٣٥٠٠", ""], ["اعاده حشو عصب", "يبداء من ٤٠٠٠", "قد يزيد حسب حاله الضرس والسعر ايضا لحشو عصب قنوات مفتوحه ( open apex )"], ["كراون بورسلين", "٢٥٠٠", "السعر للوحده الواحده"], ["كراون زركنيوم", "من ٣٦٠٠ الي ٤٢٠٠", ""], ["كراون اي ماكس", "٤٨٠٠", ""], ["كراون اطفال استانلس", "١٦٠٠", ""], ["كراون اطفال زركنيوم", "٣٢٠٠", ""], ["فينير", "٤٨٠٠", ""], ["تبيض بالليزر", "٥٠٠٠", "اسأل علي عروضنا المستمره"], ["التقويم", "يرجع للطبيب", "حسب الحاله وفتره العلاج"], ["زراعه السنه الواحده", "١٢٠٠٠-١٠٠٠٠", "حسب نوع الزرعه والسعر بدون كراون"]]}], "source": "من شيت أسعار الأسنان وجدول الفروع"};
+function dentalInstallment(text){
+  const cash=financeCash(text);
+  if(cash==null)return '—';
+  if(cash<FINANCE_MIN)return 'مفيش';
+  return 'متاح — اسأل الفرع';
+}
+function dentalPriceCell(group,row){
+  if(group.priceCol!=null&&financeCash(row[group.priceCol])!=null)return row[group.priceCol];
+  return row[1]||'';
+}
+function renderDental(){
+  const body=document.getElementById('dentalBody');
+  body.replaceChildren();
+  const places=el('section','dental-card');
+  places.append(el('h2',null,'أماكن كشف الأسنان'));
+  places.append(el('p','dental-note','الكشف متاح في الفروع دي بس. '+DENTAL.examNote));
+  const list=el('div','dental-places');
+  for(const p of DENTAL.places){
+    const row=el('div','dental-place');
+    row.append(el('b',null,p.branch));
+    row.append(el('span','dental-exam','الكشف: '+p.exam));
+    row.append(el('span','dental-doc',p.doctors));
+    list.append(row);
+  }
+  places.append(list);
+  places.append(el('p','dental-warn','مفيش عيادة أسنان في '+DENTAL.absent.join(' ولا ')+' في جدول الفروع الحالي.'));
+  body.append(places);
+  for(const g of DENTAL.groups){
+    const card=el('section','dental-card');
+    card.append(el('h2',null,g.title));
+    for(const row of g.rows){
+      const price=dentalPriceCell(g,row);
+      const item=el('div','dental-row');
+      item.append(el('b',null,row[0]));
+      const meta=el('span','dental-meta');
+      const priceText=/^[٠-٩۰-۹0-9٬,]+$/.test(price)?price+' جنيه':price;
+      meta.append(el('span','dental-price','السعر: '+priceText));
+      meta.append(el('span','dental-fin','التقسيط: '+dentalInstallment(price)));
+      item.append(meta);
+      if(row[2]&&g.priceCol===1&&row[2]!==price)item.append(el('small','dental-sub',row[2]));
+      card.append(item);
+    }
+    card.append(el('p','dental-note','السعر المعروض هو سعر العرض لما يكون موجود. التقسيط للأصناف من ٣٬٠٠٠ جنيه وأكتر؛ ولو مفيش مبلغ في الشيت بيتأكد من الفرع.'));
+    body.append(card);
+  }
+  body.append(el('p','dental-note','المصدر: '+DENTAL.source+'.'));
+}
 const FINANCE_NONE = 'مفيش تقسيط مسجّل في الشيت';
 const FINANCE_MIN = 3000;
 const FINANCE_ASK = 'متاح تقسيط — اسأل الفرع عن المبلغ';
@@ -2214,6 +2288,13 @@ function answer(entry) {
     if (data.prices?.length) box.append(complaintPrices(data));
     if (data.stages?.length) box.append(stagesPanel(data.stages, 'complaint-panel'));
     if (data.specialty) box.append(schedulePanel(data.specialty));
+    if (entry.id === 'dental') {
+      const jump = el('p', 'complaint-note');
+      const a = el('a', 'dental-jump', 'أماكن كشف الأسنان وأسعار كل فرع');
+      a.href = '#/dental';
+      jump.append(a);
+      box.append(jump);
+    }
     if (data.link) box.append(homeCatalogue(data.link));
   }
   if (!entry.warn && !entry.opts?.length && !entry.say) return box;
@@ -3041,7 +3122,10 @@ function route() {
   document.getElementById('viewLib').classList.toggle('on', h === '#/lib');
   document.getElementById('viewCall').classList.toggle('on', h === '#/call');
   document.getElementById('viewPay').classList.toggle('on', h === '#/pay');
+  document.getElementById('viewDental').classList.toggle('on', h === '#/dental');
+  if (h === '#/dental') renderDental();
   if (h === '#/pay') paymentOptions.replaceChildren(makeTransferPanel(TRANSFER_RECORDS)); else paymentOptions.replaceChildren();
+  if (h !== '#/dental') document.getElementById('dentalBody').replaceChildren();
   if (h === '#/call') renderCall(); else clearCall();
   if (h === '#/refs') renderRefs();
   if (h === '#/lib') renderLib();
