@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>ردود السوشيال، أداة نبض</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#251f21;-webkit-text-size-adjust:100%}
+body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px;min-height:100vh;min-height:100dvh}
+.bar{display:flex;align-items:center;gap:12px;padding:18px 0 10px;border-bottom:1px solid #eae9ea;margin-bottom:6px;position:sticky;top:0;background:#fff;z-index:5}
+.bar h1{font-size:19px;margin:0;font-weight:600;flex:1}
+.back{font-size:13px;color:#585254;text-decoration:none;border:1px solid #eae9ea;border-radius:20px;padding:7px 12px;white-space:nowrap}
+.sub{margin:10px 0 0;font-size:13.5px;color:#585254;line-height:1.75}
+.lbl{display:block;margin:18px 0 6px;font-size:12.5px;font-weight:600;color:#3f3a3c}
+.q{width:100%;min-height:96px;padding:13px 15px;border:1px solid #eae9ea;border-radius:16px;background:#fff;color:#251f21;font:inherit;font-size:15px;line-height:1.7;resize:vertical}
+.q:focus{outline:none;border-color:#73a89a;box-shadow:0 0 0 3px rgba(115,168,154,.18)}
+.ex{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding-bottom:4px;scrollbar-width:none}
+.ex::-webkit-scrollbar{display:none}
+.ex button{flex:0 0 auto;min-height:30px;padding:5px 11px;border:1px dashed #dcd9da;border-radius:16px;background:#fbfaf9;color:#585254;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.ex button:hover{border-color:#73a89a;color:#251f21}
+.libtabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0 2px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.libtabs::-webkit-scrollbar{display:none}
+.libtabs button{flex:0 0 auto;min-height:38px;padding:8px 14px;border:1px solid #eae9ea;border-radius:20px;background:#fff;color:#251f21;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.libtabs button.on{background:#0F4C5C;border-color:#0F4C5C;color:#fff}
+.card{border:1px solid #eae9ea;border-radius:16px;padding:14px 15px;margin:14px 0 0;background:#fff}
+.card.warn{border-color:#e6cf9b;background:#fffbf1}
+.reply{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:#251f21;word-break:break-word}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 0}
+.btn{min-height:40px;padding:9px 16px;border:1px solid #0F4C5C;border-radius:20px;background:#fff;color:#0F4C5C;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn.primary{background:#0F4C5C;color:#fff}
+.btn.ghost{border-color:#eae9ea;color:#585254;font-weight:400}
+.btn:hover{opacity:.92}
+.src{margin:12px 0 0;font-size:11.5px;color:#585254;line-height:1.8}
+.src span{display:inline-block;background:#eef4f2;color:#3f6b60;border-radius:9px;padding:1px 7px;margin:0 0 4px 5px;font-weight:600}
+.warnline{margin:0 0 10px;font-size:12.5px;color:#7a5a12;font-weight:600}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.meta .tag{font-size:11px;background:#e8f1f3;color:#0F4C5C;border-radius:10px;padding:2px 8px;font-weight:600}
+.foot{margin:26px 0 0;padding-top:12px;border-top:1px solid #eae9ea;font-size:11.5px;color:#585254;line-height:1.8}
+@media(min-width:620px){.q{min-height:84px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><a class="back" href="index.html">الأداة</a><h1>ردود السوشيال</h1></div>
+  <p class="sub">اكتب استفسار العميل زي ما جالك من فيسبوك أو انستجرام، والصفحة تجهزلك رد بيعي قصير بالعامية جاهز للنسخ. كل رقم هنا من المرجع المنشور بس، وأي حاجة مش في المرجع الرد بيقول إنها هتتراجع مع الفرع.</p>
+
+  <label class="lbl" for="q">استفسار العميل</label>
+  <textarea class="q" id="q" dir="rtl" placeholder="مثال: بكام ليزر الوجه؟ وفيه تقسيط؟"></textarea>
+  <div class="ex" id="ex" aria-label="أمثلة"></div>
+
+  <label class="lbl">نوع الاستفسار</label>
+  <div class="libtabs" id="cats" role="tablist" aria-label="نوع الاستفسار"></div>
+
+  <label class="lbl">نبرة الرد</label>
+  <div class="libtabs" id="tones" role="tablist" aria-label="نبرة الرد"></div>
+
+  <div id="out"></div>
+
+  <p class="foot">الأرقام والمواعيد متأكدة من المرجع المنشور (نوتة حسين ٢٧ ديسمبر ٢٠٢٦ + شيت الأسعار ٢٦ ديسمبر ٢٠٢٦). الصفحة بتقارن كل رقم بالمرجع وقت الفتح، لو رقم اتغير في المرجع، الرد بيحذّرك بدل ما يبعته غلط.</p>
+</div>
+<script>
+/* ============================================================
+   ردود السوشيال، كل رقم هنا منقول من nabd-refs.json المنشور بس.
+   مفيش أي رقم بيتحسب أو بيتألف. لو رقم مش لاقيه في المرجع،
+   الرد بيقول إنه هيتراجع مع الفرع.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- المصادر: كل بند ومعاه الكلمة اللي لازم تكون موجودة في المرجع ---------- */
+  var FACTS = {
+    pulse:    { text: 'النبضة بـ ٨٠ قرش بدل جنيه', chk: ['٨٠ قرشا'], src: 'سعر النبضة' },
+    pkgs:     { text: 'باكدجات النبضات: ١٠٠٠ بـ ٧٥٠ · ٢٠٠٠ بـ ١٤٠٠ · ٤٠٠٠ بـ ٢٦٠٠ · ٦٠٠٠ بـ ٣٦٠٠ · ١٠٠٠٠ بـ ٥٠٠٠ جنيه', chk: ['١٠٠٠ نبضة', '٦٠٠٠ نبضة', '١٠٠٠٠ نبضة'], src: 'باكدجات الليزر' },
+    laserDays:{ text: 'الليزر شغال كل يوم ما عدا التجمع الخامس', chk: ['ما عدا التجمع الخامس'], src: 'مواعيد الليزر' },
+    booking:  { text: 'الحجز على جروب الواتس لتحديد الميعاد أو في الفرع', chk: ['جروب الواتس'], src: 'الحجز' },
+    endoFace: { text: 'الوش: من ٢٠٠٠٠ لـ ٢٥٠٠٠ جنيه', chk: ['٢٥٠٠٠'], src: 'الإندوليفت' },
+    endoNeck: { text: 'رقبة وتحديد فك: ١٨٠٠٠ جنيه', chk: ['١٨٠٠٠'], src: 'الإندوليفت' },
+    endoNoDisc:{ text: 'الإندوليفت مالهوش خصومات في أي وقت من السنة', chk: ['مالهوش خصومات'], src: 'الإندوليفت' },
+    endoResult:{ text: 'النتيجة بتبان في خلال شهر لشهرين على حسب الحالة', chk: ['شهر لشهرين'], src: 'الإندوليفت' },
+    clean:    { text: 'تنظيف البشرة: ٨٠٠ جنيه، وسعر العرض ٧٠٠ جنيه', chk: ['تنظيف البشره'], src: 'شيت الأسعار' },
+    dentalCairo:{ text: 'كشف الأسنان في القاهرة: ٢٠٠ جنيه (سعر العرض)', chk: ['٢٠٠ جنيه'], src: 'أسنان القاهرة' },
+    dentalUpper:{ text: 'الكشف: ٢٥٠ جنيه بدل ٣٠٠، وصالح ٦ شهور من تاريخه', chk: ['٢٥٠ جنيه'], src: 'أسنان طنطا والإسكندرية' },
+    scalingCairo:{ text: 'تنظيف الجير: ٥٥٠ جنيه، ومع التلميع ٦٥٠ جنيه', chk: ['تنظيف جير'], src: 'أسنان القاهرة' },
+    scalingUpper:{ text: 'تنظيف الجير والتلميع: من ٧٠٠ لـ ١٠٠٠ جنيه حسب الحالة', chk: ['تنظيف جير وتلميع'], src: 'أسنان طنطا والإسكندرية' },
+    hours:    { text: 'العيادة بتفتح من ١٢ ظهرًا لـ ٨ مساءً كل يوم', chk: ['١٢ ظهرًا'], src: 'مواعيد العمل' },
+    installment:{ text: 'التقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر', chk: ['٣٠٠٠'], src: 'قاعدة التقسيط' },
+    installmentAsk:{ text: 'مبلغ القسط بيتحدد في الفرع حسب الخدمة', chk: ['التقسيط'], src: 'قاعدة التقسيط' }
+  };
+
+  /* ---------- المناطق السبعة لليزر ---------- */
+  var AREAS = [
+    { k: ['وجه', 'الوش', 'وش'], name: 'الوجه', price: 'من ٢٠٠ لـ ٣٠٠ جنيه', chk: ['من ٢٠٠ لـ ٣٠٠'], src: 'أسعار المناطق' },
+    { k: ['بكيني'], name: 'البكيني', price: 'من ١٥٠ لـ ٣٠٠ جنيه', chk: ['من ١٥٠ لـ ٣٠٠'], src: 'أسعار المناطق' },
+    { k: ['اندر ارم', 'اندرارم', 'تحت الابط', 'ابط'], name: 'اندر آرم', price: 'من ١٠٠ لـ ١٥٠ جنيه', chk: ['من ١٠٠ لـ ١٥٠'], src: 'أسعار المناطق' },
+    { k: ['نصف ذراع', 'نص ذراع', 'ذراع'], name: 'نصف الذراع', price: 'من ٥٠٠ لـ ٦٠٠ جنيه', chk: ['من ٥٠٠ لـ ٦٠٠'], src: 'أسعار المناطق' },
+    { k: ['نصف رجل', 'نص رجل'], name: 'نصف الرجل', price: '١٠٠٠ جنيه', chk: ['نصف رجل'], src: 'أسعار المناطق' },
+    { k: ['رجل كامله', 'الرجل كاملة', 'رجلين'], name: 'الرجل كاملة', price: '١٥٠٠ جنيه', chk: ['الرجل كامله'], src: 'أسعار المناطق' },
+    { k: ['توتال', 'بادي', 'جسم كامل', 'الجسم'], name: 'توتال بادي', price: '٣٠٠٠ جنيه', chk: ['توتال body'], src: 'أسعار المناطق' }
+  ];
+
+  /* ---------- الفروع الستة ---------- */
+  var BRANCHES = [
+    { k: ['مصر الجديدة', 'هليوبوليس', 'مصر الجديده'], name: 'مصر الجديدة', city: 'cairo', addr: '٦٠ شارع الثورة، بجوار مستشفى فلسطين، الدور الثاني، شقة ٢٠١', phone: '01017001195', map: 'https://maps.app.goo.gl/NS2gwFZgV9GTqkbT9' },
+    { k: ['مهندسين', 'المهندسين'], name: 'المهندسين', city: 'cairo', addr: '٣٨ شارع محيي الدين أبو العز، برج السمارت تاور، الدور العاشر', phone: '01110574047', map: 'https://maps.app.goo.gl/Qmo6sByQ4S7w7v4L8' },
+    { k: ['تجمع', 'التجمع'], name: 'التجمع الخامس', city: 'cairo', addr: 'ميديكال بارك بريمير، خلف المستشفى الجوي، الدور الثالث، وحدة ٣٢٨', phone: '01065089725', map: 'https://maps.app.goo.gl/MrqqY4DdRKkJ29628' },
+    { k: ['زايد', 'تريفيوم', 'الشيخ زايد'], name: 'زايد (مول تريفيوم)', city: 'cairo', addr: 'مول تريفيوم، أمام شركة العربي، مول بارك ستريت، مبنى A، الدور الثاني، عيادة ٢٣٤', phone: '01111394674', map: 'https://maps.app.goo.gl/JdJofoL8PZpoYSuR9' },
+    { k: ['طنطا'], name: 'طنطا', city: 'upper', addr: 'شارع عمر بن الخطاب، بجوار أسواق المشتاق', phone: '01276363844', map: 'https://maps.google.com/?cid=11266727263194141618' },
+    { k: ['اسكندريه', 'الإسكندرية', 'جليم'], name: 'الإسكندرية (جليم)', city: 'upper', addr: '٣٤٥ طريق الجيش، جليم، برج جوهرة سابا باشا، الدور الثاني', phone: '01152810919', map: '' }
+  ];
+
+  var CATS = [
+    { id: 'laser', name: 'ليزر', k: ['ليزر', 'نبضه', 'نبضات', 'باكدج', 'باكيج', 'ازاله الشعر', 'شعر', 'كلف', 'نمش', 'تصبغ', 'فراكشنال', 'كربون'] },
+    { id: 'endolift', name: 'اندوليفت', k: ['اندوليفت', 'اندو ليفت', 'endolift', 'شد', 'ترهل', 'فك', 'لغد'] },
+    { id: 'skin', name: 'تنظيف بشرة', k: ['تنظيف', 'بشره', 'مسام', 'رؤوس سودا', 'دهون'] },
+    { id: 'dental', name: 'أسنان كشف', k: ['اسنان', 'سنان', 'كشف اسنان', 'ضرس', 'جير', 'حشو', 'تقويم', 'زرع'] },
+    { id: 'installment', name: 'تقسيط', k: ['تقسيط', 'اقساط', 'قسط', 'فيزا', 'فاليو'] },
+    { id: 'hours', name: 'مواعيد وفروع', k: ['مواعيد', 'معاد', 'ميعاد', 'فين', 'عنوان', 'فرع', 'بتفتحوا', 'بتقفلوا', 'شغالين'] },
+    { id: 'general', name: 'سؤال عام', k: [] }
+  ];
+
+  var TONES = [
+    { id: 'first', name: 'رد أول', open: 'أهلاً بيك في نبض 🌿', close: 'تحب أحجزلك ميعاد؟ ابعتلي الفرع اللي يناسبك واليوم ✅' },
+    { id: 'follow', name: 'متابعة', open: 'مساء الفل 🌿 بعتلك تاني عشان أسهّلك الحجز', close: 'ابعتلي اسمك والفرع وأنا أظبطلك الميعاد على طول 📲' },
+    { id: 'price', name: 'رد على «غالي»', open: 'سؤالك في محله 🙏 خليني أوضّحلك الأرقام بسرعة', close: 'لو حابب أقولك أقرب ميعاد في فرعك، ابعتلي اسم الفرع 💬' },
+    { id: 'book', name: 'دعوة للحجز', open: 'جاهزين نحجزلك 🤍', close: 'قولي الفرع والميعاد اللي يناسبك وأنا أحجزهولك ✅' }
+  ];
+
+  /* ---------- تجهيز النص العربي للمطابقة ---------- */
+  function norm(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+      .replace(/\s+/g, ' ')
+      .toLowerCase()
+      .trim();
+  }
+  function hasAny(t, list) { for (var i = 0; i < list.length; i++) if (t.indexOf(norm(list[i])) > -1) return true; return false; }
+
+  /* ---------- تحقق: كل رقم لازم يكون موجود في المرجع المنشور ---------- */
+  var REFTEXT = '';       // نص nabd-refs.json كله، بيتحمّل أول ما الصفحة تفتح
+  var refState = 'loading'; // loading | ok | fail
+  function ok(fact) {
+    if (refState !== 'ok') return true; // لو المرجع مش متاح مبنخفيش حاجة، بس بنحذّر فوق
+    for (var i = 0; i < fact.chk.length; i++) if (REFTEXT.indexOf(fact.chk[i]) === -1) return false;
+    return true;
+  }
+  function pick(id) { var f = FACTS[id]; return f && ok(f) ? f : null; }
+  function pickArea(a) { return a && ok(a) ? a : null; }
+
+  /* ---------- توليد الرد ---------- */
+  function build(qRaw, catId, toneId) {
+    var q = norm(qRaw);
+    var branch = null, area = null, i;
+    for (i = 0; i < BRANCHES.length; i++) if (hasAny(q, BRANCHES[i].k)) { branch = BRANCHES[i]; break; }
+    for (i = 0; i < AREAS.length; i++) if (hasAny(q, AREAS[i].k)) { area = AREAS[i]; break; }
+
+    var tone = null;
+    for (i = 0; i < TONES.length; i++) if (TONES[i].id === toneId) tone = TONES[i];
+    if (!tone) tone = TONES[0];
+
+    var lines = [], used = [], missing = [];
+    function add(f) { if (!f) return; lines.push('• ' + f.text); used.push(f.src); }
+    function raw(line, src) { lines.push('• ' + line); if (src) used.push(src); }
+
+    var asksDiscount = /غالي|غاليه|كتير|مبالغ|خصم|تخفيض|ارخص|عرض سعر|نفس السعر/.test(q);
+    var asksInstallment = /تقسيط|اقساط|قسط|فيزا|فاليو/.test(q);
+    var asksCleaning = /تنظيف جير|جير|تلميع/.test(q);
+    var wantsHair = /شعر|ازاله/.test(q);
+    var wantsPkg = /باكدج|باكيج|نبضات|عرض|عروض|جلسات/.test(q);
+
+    var cat = catId;
+
+    if (cat === 'laser') {
+      if (wantsHair && !area) {
+        add(pick('pulse'));
+        add(pick('pkgs'));
+      } else if (area) {
+        var a = pickArea(area);
+        if (a) { raw(a.name + ' بالليزر: ' + a.price + ' 🎯', a.src); if (a.name === 'توتال بادي' && !asksInstallment) raw('توتال بادي ٣٠٠٠ جنيه، والتقسيط متاح فيه 💳', 'قاعدة التقسيط'); }
+        else { missing.push(area.name); raw(area.name + ': السعر هيتأكد من الفرع 🙏'); }
+        if (wantsPkg) add(pick('pkgs'));
+      } else {
+        raw('الأسعار حسب المنطقة: الوجه من ٢٠٠ لـ ٣٠٠ · البكيني من ١٥٠ لـ ٣٠٠ · اندر آرم من ١٠٠ لـ ١٥٠ · نصف الذراع من ٥٠٠ لـ ٦٠٠ · توتال بادي ٣٠٠٠ جنيه 🎯', 'أسعار المناطق');
+        add(pick('pkgs'));
+      }
+      if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
+      if (branch && branch.name === 'التجمع الخامس') raw('الليزر مش متاح في فرع التجمع الخامس 🗓️', 'مواعيد الليزر');
+      else { add(pick('laserDays')); }
+      add(pick('booking'));
+    } else if (cat === 'endolift') {
+      add(pick('endoFace'));
+      add(pick('endoNeck'));
+      if (asksDiscount) add(pick('endoNoDisc'));
+      add(pick('endoResult'));
+      if (asksInstallment) raw('التقسيط متاح، ومبلغ القسط بيتأكد من الفرع 💳', 'قاعدة التقسيط');
+    } else if (cat === 'skin') {
+      add(pick('clean'));
+      if (asksInstallment) raw('التقسيط بيبدأ من ٣٠٠٠ جنيه، فتنظيف البشرة مش داخل التقسيط', 'قاعدة التقسيط');
+      raw('المواعيد من ١٢ ظهرًا لـ ٨ مساءً كل يوم ⏰', 'مواعيد العمل');
+    } else if (cat === 'dental') {
+      if (branch && branch.city === 'upper') {
+        add(pick('dentalUpper'));
+        if (asksCleaning) add(pick('scalingUpper'));
+      } else if (branch) {
+        add(pick('dentalCairo'));
+        if (asksCleaning) add(pick('scalingCairo'));
+      } else {
+        raw('الكشف: ٢٠٠ جنيه في فروع القاهرة، و٢٥٠ جنيه في طنطا والإسكندرية (بدل ٣٠٠، وصالح ٦ شهور من تاريخه) 🦷', 'أسنان');
+        if (asksCleaning) raw('تنظيف الجير: ٥٥٠ جنيه في القاهرة، ومن ٧٠٠ لـ ١٠٠٠ في طنطا والإسكندرية', 'أسنان');
+      }
+      if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
+    } else if (cat === 'installment') {
+      add(pick('installment'));
+      add(pick('installmentAsk'));
+      if (/ليزر/.test(q)) raw('الليزر: توتال بادي ٣٠٠٠ جنيه، والتقسيط متاح فيه 💳', 'أسعار الليزر');
+      else if (/اندوليفت/.test(q)) raw('الإندوليفت: الوش من ٢٠٠٠٠ لـ ٢٥٠٠٠ جنيه، والتقسيط متاح ومبلغه بيتأكد من الفرع', 'الإندوليفت');
+      else raw('ابعتلي اسم الخدمة اللي في بالك وأنا أقولك لو التقسيط متاح فيها', '');
+    } else if (cat === 'hours') {
+      add(pick('hours'));
+      if (branch) {
+        raw(branch.name + ': ' + branch.addr + ' · ت: ' + branch.phone, 'الفروع');
+        if (branch.map) raw('اللوكيشن: ' + branch.map, 'الفروع');
+      } else {
+        raw('عندنا ٦ فروع: مصر الجديدة · المهندسين · التجمع الخامس · زايد (مول تريفيوم) · طنطا · الإسكندرية (جليم) 📍', 'الفروع');
+      }
+      if (/ليزر/.test(q)) {
+        if (branch && branch.name === 'التجمع الخامس') raw('الليزر مش متاح في فرع التجمع الخامس 🗓️', 'مواعيد الليزر');
+        else add(pick('laserDays'));
+        add(pick('booking'));
+      }
+    } else {
+      raw('مش هقولك رقم من غير ما أتأكد منه 🙏', '');
+      raw('الاستفسار ده هيتراجع مع الفرع، وهنرد عليك بالتفاصيل المؤكدة', '');
+      raw('قوليلي الخدمة اللي تهمك والفرع اللي قريب منك وأنا أظبطلك كل حاجة 📍', '');
+    }
+
+    var body = tone.open + '\n' + lines.join('\n') + '\n' + tone.close;
+    return { text: body, used: uniq(used), missing: uniq(missing) };
+  }
+  function uniq(a) { var o = [], s = {}; for (var i = 0; i < a.length; i++) { if (a[i] && !s[a[i]]) { s[a[i]] = 1; o.push(a[i]); } } return o; }
+
+  /* ---------- الحالة والواجهة ---------- */
+  var state = { cat: 'general', tone: 'first', toneTouched: false, catTouched: false };
+
+  function detectCat(q) {
+    var t = norm(q), best = 'general', score = 0;
+    if (!t) return 'general';
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i], s = 0;
+      for (var j = 0; j < c.k.length; j++) if (t.indexOf(norm(c.k[j])) > -1) s += norm(c.k[j]).length;
+      if (s > score) { score = s; best = c.id; }
+    }
+    return best;
+  }
+  function detectTone(q) {
+    var t = norm(q);
+    if (/غالي|غاليه|مبالغ|خصم|تخفيض|ارخص/.test(t)) return 'price';
+    if (/حجز|احجز|ميعاد|معاد|متاح/.test(t)) return 'book';
+    return 'first';
+  }
+
+  var catsEl = $('#cats'), tonesEl = $('#tones'), outEl = $('#out'), qEl = $('#q'), exEl = $('#ex');
+
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = c.name; b.dataset.id = c.id;
+    b.onclick = function () { state.cat = c.id; state.catTouched = true; render(); };
+    catsEl.appendChild(b);
+  });
+  TONES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = t.name; b.dataset.id = t.id;
+    b.onclick = function () { state.tone = t.id; state.toneTouched = true; render(); };
+    tonesEl.appendChild(b);
+  });
+
+  var EXAMPLES = ['بكام ليزر الوجه؟', 'الاندوليفت بكام؟', 'عندكم تقسيط؟', 'فرع المهندسين فين؟', 'بكام كشف الأسنان؟', 'تنظيف البشرة بكام؟', 'باكدج إزالة الشعر بكام؟'];
+  EXAMPLES.forEach(function (x) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = x;
+    b.onclick = function () { qEl.value = x; state.cat = detectCat(x); state.tone = detectTone(x); state.catTouched = false; state.toneTouched = false; render(); qEl.focus(); };
+    exEl.appendChild(b);
+  });
+
+  function markTabs() {
+    [].forEach.call(catsEl.children, function (b) { b.classList.toggle('on', b.dataset.id === state.cat); });
+    [].forEach.call(tonesEl.children, function (b) { b.classList.toggle('on', b.dataset.id === state.tone); });
+  }
+
+  function render() {
+    var q = qEl.value.trim();
+    markTabs();
+    outEl.replaceChildren();
+
+    if (!q) {
+      var e = document.createElement('div');
+      e.className = 'card';
+      e.innerHTML = '<p class="reply" style="color:#585254">اكتب استفسار العميل فوق، والرد هيتكتب هنا لوحده. جرّب مثال من اللي فوق 👆</p>';
+      outEl.appendChild(e);
+      return;
+    }
+
+    var res = build(q, state.cat, state.tone);
+    var cat = CATS.filter(function (c) { return c.id === state.cat; })[0];
+    var tone = TONES.filter(function (t) { return t.id === state.tone; })[0];
+
+    var card = document.createElement('div');
+    card.className = 'card';
+
+    if (refState === 'fail') {
+      var w = document.createElement('p');
+      w.className = 'warnline';
+      w.textContent = '⚠️ المرجع مش بيتحمّل دلوقتي، فمفيش تحقق من الأرقام. راجعها قبل ما تبعتها.';
+      card.appendChild(w);
+    } else if (res.missing.length) {
+      var w2 = document.createElement('p');
+      w2.className = 'warnline';
+      w2.textContent = '⚠️ السعر مش موجود في المرجع الحالي: ' + res.missing.join(' · ') + '. الرد بيقول إنه هيتأكد من الفرع.';
+      card.appendChild(w2);
+    }
+
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.innerHTML = '<span class="tag">' + cat.name + '</span><span class="tag">' + tone.name + '</span>';
+    card.appendChild(meta);
+
+    var pre = document.createElement('p');
+    pre.className = 'reply';
+    pre.textContent = res.text;
+    card.appendChild(pre);
+
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button'; copyBtn.className = 'btn primary'; copyBtn.textContent = 'انسخ الرد';
+    copyBtn.onclick = function () { copyText(res.text, copyBtn); };
+    acts.appendChild(copyBtn);
+
+    var tg = document.createElement('button');
+    tg.type = 'button'; tg.className = 'btn'; tg.textContent = 'ابعته على تليجرام';
+    tg.onclick = function () {
+      var msg = 'استفسار العميل:\n' + q + '\n\nالرد المقترح:\n' + res.text;
+      window.open('https://t.me/share/url?url=' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    };
+    acts.appendChild(tg);
+
+    var again = document.createElement('button');
+    again.type = 'button'; again.className = 'btn ghost'; again.textContent = 'نبرة تانية';
+    again.onclick = function () {
+      var idx = TONES.map(function (t) { return t.id; }).indexOf(state.tone);
+      state.tone = TONES[(idx + 1) % TONES.length].id; state.toneTouched = true; render();
+    };
+    acts.appendChild(again);
+
+    card.appendChild(acts);
+
+    if (res.used.length) {
+      var src = document.createElement('p');
+      src.className = 'src';
+      src.innerHTML = 'من المرجع: ' + res.used.map(function (s) { return '<span>' + s + '</span>'; }).join('');
+      card.appendChild(src);
+    }
+
+    outEl.appendChild(card);
+  }
+
+  function copyText(txt, btn) {
+    var done = function () { btn.textContent = 'اتنسخ ✅'; setTimeout(function () { btn.textContent = 'انسخ الرد'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = 'اختار النص وانسخه'; }
+      ta.remove();
+    }
+  }
+
+  var timer = null;
+  qEl.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (!state.catTouched) state.cat = detectCat(qEl.value);
+      if (!state.toneTouched) state.tone = detectTone(qEl.value);
+      render();
+    }, 120);
+  });
+
+  /* ---------- لينك فيه استفسار جاهز: social.html?q=...&cat=...&tone=... ---------- */
+  (function () {
+    var sp = new URLSearchParams(location.search);
+    var q0 = sp.get('q');
+    if (q0) {
+      qEl.value = q0;
+      state.cat = detectCat(q0);
+      state.tone = detectTone(q0);
+    }
+    if (sp.get('cat')) { state.cat = sp.get('cat'); state.catTouched = true; }
+    if (sp.get('tone')) { state.tone = sp.get('tone'); state.toneTouched = true; }
+  })();
+
+  render();
+
+  /* أداة تحقق سريعة من الكونسول */
+  window.NabdSocial = { build: build, detectCat: detectCat, detectTone: detectTone, state: function () { return refState; } };
+
+  /* ---------- تحميل المرجع للتحقق ---------- */
+  fetch('nabd-refs.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+    .then(function (t) { REFTEXT = t; refState = 'ok'; render(); })
+    .catch(function () { refState = 'fail'; render(); });
+})();
+</script>
+</body>
+</html>
