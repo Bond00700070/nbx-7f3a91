@@ -60,7 +60,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
 
   <div id="out"></div>
 
-  <p class="foot">الأرقام والمواعيد متأكدة من المرجع المنشور (نوتة حسين ٢٧ ديسمبر ٢٠٢٦ + شيت الأسعار ٢٦ ديسمبر ٢٠٢٦). الصفحة بتقارن كل رقم بالمرجع وقت الفتح، لو رقم اتغير في المرجع، الرد بيحذّرك بدل ما يبعته غلط.</p>
+  <p class="foot">الأرقام والمواعيد من الأقسام المنشورة في الموقع بس (تابات المرجع وصفحات الأداة)، مش من صفوف الشيت الخام. الصفحة بتقارن كل رقم بالمنشور وقت الفتح، ولو رقم اتغير أو اتشال، الرد بيحذّرك بدل ما يبعته غلط.</p>
 </div>
 <script>
 /* ============================================================
@@ -75,20 +75,25 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
 
   /* ---------- المصادر: كل بند ومعاه الكلمة اللي لازم تكون موجودة في المرجع ---------- */
   var FACTS = {
-    pulse:    { text: 'النبضة بـ ٨٠ قرش بدل جنيه', chk: ['٨٠ قرشا'], src: 'سعر النبضة' },
-    pkgs:     { text: 'باكدجات النبضات: ١٠٠٠ بـ ٧٥٠ · ٢٠٠٠ بـ ١٤٠٠ · ٤٠٠٠ بـ ٢٦٠٠ · ٦٠٠٠ بـ ٣٦٠٠ · ١٠٠٠٠ بـ ٥٠٠٠ جنيه', chk: ['١٠٠٠ نبضة', '٦٠٠٠ نبضة', '١٠٠٠٠ نبضة'], src: 'باكدجات الليزر' },
+    pulseKandela:{ text: 'النبضة بـ ١ جنيه، والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ جنيه حسب عدد النبضات', chk: ['١ جنيه للنبضة', '٣٬١٠٠'], src: 'إزالة الشعر — كانديلا' },
+    pulseTanta:{ text: 'النبضة بـ ٨٠ قرش، والباكدجات من ٧٥٠ لـ ٥٠٠٠ جنيه حسب عدد النبضات', chk: ['٨٠ قرش للنبضة', '٧٥٠'], src: 'إزالة الشعر — طنطا' },
+    pulseDiode:{ text: 'الأسعار بالمنطقة: من ١٠٠ جنيه لـ ١٥٠٠ جنيه للجسم كامل', chk: ['١٬٥٠٠'], src: 'إزالة الشعر — الإسكندرية' },
+    pulseByBranch:{ text: 'النبضة والباكدجات بتختلف حسب الفرع: كانديلا (المهندسين · مصر الجديدة · زايد) النبضة ١ جنيه والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ · طنطا النبضة ٨٠ قرش والباكدجات من ٧٥٠ لـ ٥٠٠٠ · الإسكندرية بالمنطقة من ١٠٠ لـ ١٥٠٠ جنيه', chk: ['١ جنيه للنبضة', '٨٠ قرش للنبضة'], src: 'إزالة الشعر' },
     laserDays:{ text: 'الليزر شغال كل يوم ما عدا التجمع الخامس', chk: ['ما عدا التجمع الخامس'], src: 'مواعيد الليزر' },
     booking:  { text: 'الحجز على جروب الواتس لتحديد الميعاد أو في الفرع', chk: ['جروب الواتس'], src: 'الحجز' },
     endoFace: { text: 'الوش: من ٢٠٠٠٠ لـ ٢٥٠٠٠ جنيه', chk: ['٢٥٠٠٠'], src: 'الإندوليفت' },
     endoNeck: { text: 'رقبة وتحديد فك: ١٨٠٠٠ جنيه', chk: ['١٨٠٠٠'], src: 'الإندوليفت' },
     endoNoDisc:{ text: 'الإندوليفت مالهوش خصومات في أي وقت من السنة', chk: ['مالهوش خصومات'], src: 'الإندوليفت' },
     endoResult:{ text: 'النتيجة بتبان في خلال شهر لشهرين على حسب الحالة', chk: ['شهر لشهرين'], src: 'الإندوليفت' },
-    clean:    { text: 'تنظيف البشرة: ٨٠٠ جنيه، وسعر العرض ٧٠٠ جنيه', chk: ['تنظيف البشره'], src: 'شيت الأسعار' },
-    dentalCairo:{ text: 'كشف الأسنان في القاهرة: ٢٠٠ جنيه (سعر العرض)', chk: ['٢٠٠ جنيه'], src: 'أسنان القاهرة' },
+    cleanTanta:{ text: 'طنطا: كشف تكنشن ٤٥٠ جنيه، والجهاز من ٧٥٠ جنيه', chk: ['الكشف ٤٥٠ جنيه'], src: 'تنظيف البشرة' },
+    cleanOther:{ text: 'باقي الفروع: ٧٥٠ جنيه من غير كشف', chk: ['٧٥٠ جنيه'], src: 'تنظيف البشرة' },
+    cleanDevice:{ text: 'الجهاز (هيدروفيشيال) متاح في كل الفروع ما عدا التجمع الخامس', chk: ['هيدروفيشيال'], src: 'تنظيف البشرة' },
+    dentalCairo:{ text: 'كشف الأسنان في المهندسين ومصر الجديدة: ٢٠٠ جنيه', chk: ['٢٠٠ جنيه'], src: 'كشف الأسنان' },
+    dentalPlaces:{ text: 'فروع الأسنان: المهندسين ومصر الجديدة (٢٠٠ جنيه)، وطنطا والإسكندرية (٢٥٠ جنيه). مفيش أسنان في زايد والتجمع الخامس', chk: ['الشيخ زايد', 'التجمع الخامس'], src: 'كشف الأسنان' },
     dentalUpper:{ text: 'الكشف: ٢٥٠ جنيه بدل ٣٠٠، وصالح ٦ شهور من تاريخه', chk: ['٢٥٠ جنيه'], src: 'أسنان طنطا والإسكندرية' },
     scalingCairo:{ text: 'تنظيف الجير: ٥٥٠ جنيه، ومع التلميع ٦٥٠ جنيه', chk: ['تنظيف جير'], src: 'أسنان القاهرة' },
     scalingUpper:{ text: 'تنظيف الجير والتلميع: من ٧٠٠ لـ ١٠٠٠ جنيه حسب الحالة', chk: ['تنظيف جير وتلميع'], src: 'أسنان طنطا والإسكندرية' },
-    hours:    { text: 'العيادة بتفتح من ١٢ ظهرًا لـ ٨ مساءً كل يوم', chk: ['١٢ ظهرًا'], src: 'مواعيد العمل' },
+    hours:    { text: 'دوام الفرع من ١٢ ظهرًا لـ ٨ مساءً، وأكّد الميعاد مع الفرع', chk: ['١٢ ظهرًا'], src: 'مواعيد العمل' },
     installment:{ text: 'التقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر', chk: ['٣٠٠٠'], src: 'قاعدة التقسيط' },
     installmentAsk:{ text: 'مبلغ القسط بيتحدد في الفرع حسب الخدمة', chk: ['التقسيط'], src: 'قاعدة التقسيط' }
   };
@@ -179,17 +184,19 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     var cat = catId;
 
     if (cat === 'laser') {
-      if (wantsHair && !area) {
-        add(pick('pulse'));
-        add(pick('pkgs'));
-      } else if (area) {
+      if (area) {
         var a = pickArea(area);
         if (a) { raw(a.name + ' بالليزر: ' + a.price + ' 🎯', a.src); if (a.name === 'توتال بادي' && !asksInstallment) raw('توتال بادي ٣٠٠٠ جنيه، والتقسيط متاح فيه 💳', 'قاعدة التقسيط'); }
         else { missing.push(area.name); raw(area.name + ': السعر هيتأكد من الفرع 🙏'); }
-        if (wantsPkg) add(pick('pkgs'));
+      } else if (wantsHair || wantsPkg) {
+        /* النبضة والباكدجات بتتسعّر حسب الفرع: كانديلا · كانديلا برو يو (طنطا) · دايود (الإسكندرية) */
+        if (branch && branch.name === 'طنطا') add(pick('pulseTanta'));
+        else if (branch && branch.name.indexOf('الإسكندرية') > -1) add(pick('pulseDiode'));
+        else if (branch) add(pick('pulseKandela'));
+        else add(pick('pulseByBranch'));
       } else {
         raw('الأسعار حسب المنطقة: الوجه من ٢٠٠ لـ ٣٠٠ · البكيني من ١٥٠ لـ ٣٠٠ · اندر آرم من ١٠٠ لـ ١٥٠ · نصف الذراع من ٥٠٠ لـ ٦٠٠ · توتال بادي ٣٠٠٠ جنيه 🎯', 'أسعار المناطق');
-        add(pick('pkgs'));
+        raw('والنبضة والباكدجات بتختلف حسب الفرع، قولي فرعك وأنا أقولك الرقم بالظبط', 'إزالة الشعر');
       }
       if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
       if (branch && branch.name === 'التجمع الخامس') raw('الليزر مش متاح في فرع التجمع الخامس 🗓️', 'مواعيد الليزر');
@@ -202,19 +209,34 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       add(pick('endoResult'));
       if (asksInstallment) raw('التقسيط متاح، ومبلغ القسط بيتأكد من الفرع 💳', 'قاعدة التقسيط');
     } else if (cat === 'skin') {
-      add(pick('clean'));
+      if (branch && branch.name === 'التجمع الخامس') {
+        raw('الجهاز (هيدروفيشيال) مش متاح في فرع التجمع الخامس، ومتاح في باقي الفروع 🙏', 'تنظيف البشرة');
+      } else if (branch && branch.name === 'طنطا') {
+        add(pick('cleanTanta'));
+      } else if (branch) {
+        add(pick('cleanOther'));
+      } else {
+        add(pick('cleanTanta'));
+        add(pick('cleanOther'));
+        add(pick('cleanDevice'));
+      }
       if (asksInstallment) raw('التقسيط بيبدأ من ٣٠٠٠ جنيه، فتنظيف البشرة مش داخل التقسيط', 'قاعدة التقسيط');
-      raw('المواعيد من ١٢ ظهرًا لـ ٨ مساءً كل يوم ⏰', 'مواعيد العمل');
+      raw('دوام الفرع من ١٢ ظهرًا لـ ٨ مساءً، وأكّد الميعاد مع الفرع ⏰', 'مواعيد العمل');
       if (branch) raw(branch.name + ': ' + branch.addr + ' · ت: ' + branch.phone, 'الفروع');
     } else if (cat === 'dental') {
-      if (branch && branch.city === 'upper') {
+      var noDental = branch && (branch.name.indexOf('زايد') > -1 || branch.name.indexOf('التجمع') > -1);
+      if (noDental) {
+        raw('مفيش كشف أسنان في فرع ' + branch.name + ' 🙏', 'كشف الأسنان');
+        raw('فروع الأسنان: المهندسين ومصر الجديدة (٢٠٠ جنيه)، وطنطا والإسكندرية (٢٥٠ جنيه)', 'كشف الأسنان');
+      } else if (branch && branch.city === 'upper') {
         add(pick('dentalUpper'));
         if (asksCleaning) add(pick('scalingUpper'));
       } else if (branch) {
         add(pick('dentalCairo'));
         if (asksCleaning) add(pick('scalingCairo'));
       } else {
-        raw('الكشف: ٢٠٠ جنيه في فروع القاهرة، و٢٥٠ جنيه في طنطا والإسكندرية (بدل ٣٠٠، وصالح ٦ شهور من تاريخه) 🦷', 'أسنان');
+        raw('الكشف: ٢٠٠ جنيه في المهندسين ومصر الجديدة، و٢٥٠ جنيه في طنطا والإسكندرية (بدل ٣٠٠، وصالح ٦ شهور من تاريخه) 🦷', 'كشف الأسنان');
+        raw('مفيش كشف أسنان في زايد والتجمع الخامس', 'كشف الأسنان');
         if (asksCleaning) raw('تنظيف الجير: ٥٥٠ جنيه في القاهرة، ومن ٧٠٠ لـ ١٠٠٠ في طنطا والإسكندرية', 'أسنان');
       }
       if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
@@ -425,10 +447,15 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
   window.NabdSocial = { build: build, detectCat: detectCat, detectTone: detectTone, state: function () { return refState; } };
 
   /* ---------- تحميل المرجع للتحقق ---------- */
-  fetch('nabd-refs.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
-    .then(function (t) { REFTEXT = t; refState = 'ok'; render(); })
-    .catch(function () { refState = 'fail'; render(); });
+  Promise.all(['nabd-refs.json', 'index.html'].map(function (u) {
+    return fetch(u, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .catch(function () { return ''; });
+  })).then(function (parts) {
+    REFTEXT = parts.join('\n');
+    refState = REFTEXT.length > 5000 ? 'ok' : 'fail';
+    render();
+  });
 })();
 </script>
 </body>
