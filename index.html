@@ -260,7 +260,7 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .dental-sub{color:#5c7075;font-size:12px;line-height:1.5}
 .dental-jump{color:#0b57a4;text-decoration:underline}
 </style>
-<!-- build:11 -->
+<!-- build:12 -->
 </head>
 <body>
 <div class="wrap">
@@ -566,8 +566,18 @@ const COMPLAINTS = {
     ],
     "prices": [
       {
-        "label": "هيدروفيشيال — سبع مراحل",
+        "label": "طنطا — كشف تكنشن",
         "quote": "٤٥٠ جنيه."
+      },
+      {
+        "label": "باقي الفروع — من غير كشف",
+        "quote": "من ٧٠٠ جنيه.",
+        "financeCash": "٧٠٠"
+      },
+      {
+        "label": "لو أكتر من شخص بيعملوا تنظيف بشرة",
+        "quote": "٧٠٥ جنيه للفرد.",
+        "financeCash": "٧٠٥"
       }
     ],
     "stages": [
@@ -1952,7 +1962,7 @@ function pickFinanceRows(group, source) {
     const note=source.find(r=>norm(r.key[0]).startsWith('اندو ليفت'))?.sourceNote;
     return [{name:'اندوليفت حسب المنطقة',cash:group.quote,amount:null,note:note||'التقسيط حسب المنطقة يتأكد مع الفرع.'}];
   }
-  if(!group.items?.length) return [{name:'التقسيط',cash:group.quote||'',amount:null}];
+  if(!group.items?.length) return [{name:'التقسيط',cash:group.financeCash||group.quote||'',amount:null}];
   return group.items.map(([name,value,marker])=>{
     const s=financeItem(name,source);
     const price=financeNumber(s?.cash)||value;
@@ -2829,7 +2839,7 @@ const CALL_STEPS = {
   nadabat:['اسأل: الأثر حفرة في الجلد ولا بقعة لونها غامق؟','الكشف يحدد نوع الجهاز أو الخدمة وعدد الجلسات.'],
   tasalut:['اسأل: التساقط زاد ولا في فراغات أو قلة كثافة؟','وجّه لجلدية، مش إزالة الشعر بالليزر.'],
   shaar:['اسأل: أنهي منطقة، وأنهي فرع؟','اقتبس حسب وحدة الفرع: نبضة أو باكدج أو منطقة. أكّد الموعد مع الفرع.'],
-  bshara:['اسأل: تنظيف بشرة (هيدروفيشيال) ولا إزالة شعر؟','اشرح السبع مراحل بسرعة لو المريضة سألت، والسعر ٤٥٠ جنيه.','خد الاسم ورقم التليفون والرقم اللي بتتكلم منه، وانشرهم في جروب الواتساب.','أكّد إن الفرع مش التجمع الخامس.'],
+  bshara:['اسأل: تنظيف بشرة (هيدروفيشيال) ولا إزالة شعر؟','السعر: طنطا ٤٥٠ جنيه ومعاها كشف تكنشن، وباقي الفروع من ٧٠٠ جنيه من غير كشف.','لو أكتر من شخص بيعملوا تنظيف بشرة: ٧٠٥ جنيه للفرد.','اشرح السبع مراحل بسرعة لو المريضة سألت.','خد الاسم ورقم التليفون والرقم اللي بتتكلم منه، وانشرهم في جروب الواتساب.','أكّد إن الفرع مش التجمع الخامس.'],
   taga3eed:['اسأل: الخط ظاهر مع الحركة بس ولا وهو ثابت؟','الدكتور يحدد الأنسب؛ الأسعار حسب المنتج والمنطقة.'],
   halat:['اسأل: اللي باين لون، تجويف، ولا انتفاخ؟','احجز كشف؛ كل سبب له اختيار مختلف.'],
   tarahol:['اسأل: أنهي منطقة؟ ترهل ولا نقص امتلاء أو لغد؟','فرّق بين سعر الترا فورمر وسعر اندوليفت؛ الدكتور يحدد الاختيار.'],
@@ -2903,7 +2913,7 @@ const BOOKING_STEPS = [
 function stagesPanel(stages, cls){
   if(!stages?.length) return null;
   const box=el('section',cls+' stages-panel');
-  box.append(el(cls==='call-card'?'h3':'h2',null,'مراحل هيدروفيشيال ('+stages.length+' مراحل)'));
+  box.append(el(cls==='call-card'?'h3':'h2',null,'مراحل هيدروفيشيال ('+arNumber.format(stages.length)+' مراحل)'));
   const list=el('ol','stages-list');
   for(const [name,desc] of stages){
     const li=el('li');
@@ -2931,13 +2941,20 @@ function callPriceText(g) {
     .replace(/ للخيارات المدرجة\./u,'.');
   return quotedRange(g.items || []).replace(/ للخيارات المدرجة\./u,'.');
 }
+function bsharaCallPrices(data, branch){
+  if(!branch) return data.prices;
+  const pick=(k)=>data.prices.find(g=>(g.label||'').includes(k));
+  const base=branch==='br8' ? pick('طنطا') : pick('باقي الفروع');
+  return [base, pick('أكتر من شخص')].filter(Boolean);
+}
 function callPriceCard(entry, data, showFinance) {
   const c=el('section','call-card call-cost');
   c.append(el('h3',null,showFinance?'النقدي والتقسيط في نبض':'السعر في نبض'));
   const finance=financeSource();
   const list=el('div','call-prices');
-  const group=BOOKING_IDS.has(entry.id) && callBranch && callBranch in CALL_HAIR_GROUP ? CALL_HAIR_GROUP[callBranch] : null;
-  const prices=group!=null && data.prices[group] ? [data.prices[group]] : data.prices;
+  let prices=data.prices;
+  if(entry.id==='bshara') prices=bsharaCallPrices(data,callBranch);
+  else if(BOOKING_IDS.has(entry.id) && callBranch && callBranch in CALL_HAIR_GROUP && data.prices[CALL_HAIR_GROUP[callBranch]]) prices=[data.prices[CALL_HAIR_GROUP[callBranch]]];
   for(const g of prices){
     if(!g?.quote && !g?.items?.length) continue;
     const row=el('p','call-price');
