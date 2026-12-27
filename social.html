@@ -205,6 +205,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       add(pick('clean'));
       if (asksInstallment) raw('التقسيط بيبدأ من ٣٠٠٠ جنيه، فتنظيف البشرة مش داخل التقسيط', 'قاعدة التقسيط');
       raw('المواعيد من ١٢ ظهرًا لـ ٨ مساءً كل يوم ⏰', 'مواعيد العمل');
+      if (branch) raw(branch.name + ': ' + branch.addr + ' · ت: ' + branch.phone, 'الفروع');
     } else if (cat === 'dental') {
       if (branch && branch.city === 'upper') {
         add(pick('dentalUpper'));
@@ -217,6 +218,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
         if (asksCleaning) raw('تنظيف الجير: ٥٥٠ جنيه في القاهرة، ومن ٧٠٠ لـ ١٠٠٠ في طنطا والإسكندرية', 'أسنان');
       }
       if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
+      if (branch) raw(branch.name + ': ' + branch.addr + ' · ت: ' + branch.phone, 'الفروع');
     } else if (cat === 'installment') {
       add(pick('installment'));
       add(pick('installmentAsk'));
@@ -251,12 +253,19 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
   var state = { cat: 'general', tone: 'first', toneTouched: false, catTouched: false };
 
   function detectCat(q) {
-    var t = norm(q), best = 'general', score = 0;
+    var t = norm(q), best = 'general', score = 0, i, j, scores = {};
     if (!t) return 'general';
-    for (var i = 0; i < CATS.length; i++) {
+    for (i = 0; i < CATS.length; i++) {
       var c = CATS[i], s = 0;
-      for (var j = 0; j < c.k.length; j++) if (t.indexOf(norm(c.k[j])) > -1) s += norm(c.k[j]).length;
+      for (j = 0; j < c.k.length; j++) if (t.indexOf(norm(c.k[j])) > -1) s += norm(c.k[j]).length;
+      scores[c.id] = s;
       if (s > score) { score = s; best = c.id; }
+    }
+    /* لو السؤال عن خدمة ومعاها كلمة «تقسيط»، الخدمة أهم: بنرد بالسعر وبعدها سطر التقسيط */
+    if (best === 'installment') {
+      ['laser', 'endolift', 'skin', 'dental'].forEach(function (id) {
+        if (scores[id] > 0 && scores[id] > (scores[best] || 0) / 3) best = id;
+      });
     }
     return best;
   }
