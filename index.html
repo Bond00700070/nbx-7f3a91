@@ -2918,7 +2918,15 @@ function renderConflicts() {
     box.append(el('p', 'complaint-note', LIB ? 'الجدول مش موجود في المرجع دلوقتي.' : 'الجدول بيحمّل…'));
     return;
   }
-  const table = (sec.blocks || []).find((b) => b.t === 't');
+  const findTable = (blocks) => {
+    for (const b of (blocks || [])) {
+      if (b.t === 't') return b;
+      const inner = findTable(b.b);
+      if (inner) return inner;
+    }
+    return null;
+  };
+  const table = findTable(sec.blocks);
   const note = (sec.blocks || []).find((b) => b.t === 'p');
   if (note) box.append(el('p', 'complaint-note', note.x));
   if (table) {
