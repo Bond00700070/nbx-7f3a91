@@ -81,6 +81,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     pulseByBranch:{ text: 'النبضة والباكدجات بتختلف حسب الفرع: كانديلا (المهندسين · مصر الجديدة · زايد) النبضة ١ جنيه والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ · طنطا النبضة ٨٠ قرش والباكدجات من ٧٥٠ لـ ٥٠٠٠ · الإسكندرية بالمنطقة من ١٠٠ لـ ١٥٠٠ جنيه', chk: ['١ جنيه للنبضة', '٨٠ قرش للنبضة'], src: 'إزالة الشعر' },
     laserDays:{ text: 'الليزر شغال كل يوم ما عدا التجمع الخامس', chk: ['ما عدا التجمع الخامس'], src: 'مواعيد الليزر' },
     booking:  { text: 'الحجز على جروب الواتس لتحديد الميعاد أو في الفرع', chk: ['جروب الواتس'], src: 'الحجز' },
+    fillerAreas:{ text: 'الفيلر في أي مكان في الوش ما عدا الجبهة وتحت العين — تحت العين ممكن lifting لو فيه تجويف، والجبهة علاجها بوتوكس', chk: ['الجبهة', 'تحت العين'], src: 'قاعدة الفيلر' },
     endoOne: { text: 'منطقة واحدة (رقبة أو تحديد فك): ١٥٠٠٠ جنيه', chk: ['١٥٠٠٠'], src: 'الإندوليفت' },
     endoNeck: { text: 'رقبة + تحديد فك مع بعض: ١٨٠٠٠ جنيه', chk: ['١٨٠٠٠'], src: 'الإندوليفت' },
     endoFace: { text: 'الوجه لوحده: من ٢٠٠٠٠ لـ ٢٥٠٠٠ جنيه', chk: ['٢٥٠٠٠'], src: 'الإندوليفت' },
@@ -279,10 +280,12 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       } else if (f && !f.offer) {
         for (fi = 0; fi < f.ids.length; fi++) add(pick(f.ids[fi]));
         add(pick('offerScope'));
+        if (/جبهة|جبهه|تحت العين|فين يتحقن|مكان الحقن/.test(q)) add(pick('fillerAreas'));
         if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
       } else {
         add(pick('offerFiller'));
         add(pick('offerEye'));
+        if (/جبهة|جبهه|تحت العين|فين يتحقن|مكان الحقن/.test(q)) add(pick('fillerAreas'));
         if (asksInstallment || asksDiscount) add(pick('offerNoFin'));
         add(pick('offerEnd'));
       }
