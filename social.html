@@ -81,6 +81,8 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     pulseByBranch:{ text: 'النبضة والباكدجات بتختلف حسب الفرع: كانديلا (المهندسين · مصر الجديدة · زايد) النبضة ١ جنيه والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ · طنطا النبضة ٨٠ قرش والباكدجات من ٧٥٠ لـ ٥٠٠٠ · الإسكندرية بالمنطقة من ١٠٠ لـ ١٥٠٠ جنيه', chk: ['١ جنيه للنبضة', '٨٠ قرش للنبضة'], src: 'إزالة الشعر' },
     laserDays:{ text: 'الليزر شغال كل يوم ما عدا التجمع الخامس', chk: ['ما عدا التجمع الخامس'], src: 'مواعيد الليزر' },
     booking:  { text: 'الحجز على جروب الواتس لتحديد الميعاد أو في الفرع', chk: ['جروب الواتس'], src: 'الحجز' },
+    eyeTree:{ text: 'تحت العين بيتحدد حسب الحالة: تصبغات → RRS Eye · تجويف خفيف → سكين بوستر تحت العين · تجويف عميق → فيلر أي نوع (جولد · جي بي · إيطالي · سويسري) · ترهل أو تهدل → فيلر', chk: ['تجويف خفيف', 'تجويف عميق'], src: 'شجرة تحت العين' },
+    eyeRRS:{ text: 'RRS Eye للتصبغات: أساسي ٣٠٠٠ جنيه · عرض ٢٤٠٠ جنيه', chk: ['rrs eye'], src: 'شيت الأسعار' },
     injSkin:{ text: 'سكين بوستر: من ٣١٠٠ جنيه لحد RRS، وRRS أعلى نوع في السكين بوستر', chk: ['من ٣١٠٠ جنيه لحد RRS'], src: 'عروض الحقنة' },
     injRRS:{ text: 'RRS Long Lasting: من ٧٦٠٠ جنيه بدل ٩٠٠٠', chk: ['من ٧٦٠٠ جنيه بدل ٩٠٠٠'], src: 'عروض الحقنة' },
     injBotoxK:{ text: 'بوتوكس كوري: من ٤٢٠٠ جنيه لـ ٥٠ وحدة', chk: ['من ٤٢٠٠ جنيه لـ ٥٠ وحدة'], src: 'عروض الحقنة' },
@@ -249,6 +251,18 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     if (/فيلر/.test(t)) return 'filler';
     return '';
   }
+  var EYE_ASK = 'الحالة عندك إيه: تصبغ في اللون، تجويف خفيف، تجويف عميق، ولا ترهل؟ 💬';
+  function eyeCase(q) {
+    var t = norm(q);
+    if (/ترهل|تهدل|مهدود|مرتخي/.test(t)) return 'fillerEyeUnder';
+    if (/عميق|غويط|غاير|غور/.test(t)) return 'fillerEyeUnder';
+    if (/خفيف|بسيط/.test(t)) return 'offerEye';
+    if (/rrs/.test(t)) return 'eyeRRS';
+    if (/تصبغ|تصبغات|لون|بقع|غمقان|سواد|سوده|شعيرات|زرقه/.test(t)) return 'eyeRRS';
+    if (/سكين|سيل بوستر|سل بوستر|سكن بوستر/.test(t)) return 'offerEye';
+    if (/فيلر/.test(t)) return 'fillerEyeUnder';
+    return '';
+  }
   function injTargets(q) {
     var t = norm(q), out = [], k = phoneKey(q);
     if (k === 'rrs') { out.push('injRRS', 'injSkin'); return out; }
@@ -287,8 +301,13 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     var wantsHair = /شعر|ازاله/.test(q);
     var wantsPkg = /باكدج|باكيج|نبضات|عرض|عروض|جلسات/.test(q);
     var cat = catId;
+    var underEye = /هالات|تحت العين|تحت عيني|غور تحت العين/.test(q);
+    var eyePick = underEye ? eyeCase(q) : '';
 
-    if (cat === 'laser') {
+    if (underEye) {
+      add(pick('eyeTree'));
+      if (eyePick) add(pick(eyePick));
+    } else if (cat === 'laser') {
       if (area) {
         var a = pickArea(area);
         if (a) { raw(a.name + ' بالليزر: ' + a.price, a.src); if (a.name === 'توتال بادي' && !asksInstallment) raw('توتال بادي ٣٠٠٠ جنيه، والتقسيط متاح فيه', 'قاعدة التقسيط'); }
@@ -406,7 +425,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       raw('قوليلي الخدمة اللي تهمك والفرع اللي قريب منك وأنا أظبطلك كل حاجة', '');
     }
 
-    if (variant.push && PUSH[cat]) raw(PUSH[cat], '');
+    if (!underEye && variant.push && PUSH[cat]) raw(PUSH[cat], '');
 
     var open = (variant.push && cat === 'offer') ? OPEN_OFFER_PUSH : (tone.open[variant.id] || tone.open.direct);
     var parts = [open];
@@ -414,7 +433,11 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       var e = variant.bullets[i % variant.bullets.length];
       parts.push('• ' + (e ? e + ' ' : '') + lines[i]);
     }
-    if (variant.ask && ASK[cat]) parts.push(ASK[cat]);
+    if (underEye && !eyePick) {
+      parts.push(EYE_ASK);
+      return { text: parts.join('\n'), used: uniq(used), missing: uniq(missing), variant: variant.name, variantId: variant.id };
+    }
+    if (!underEye && variant.ask && ASK[cat]) parts.push(ASK[cat]);
     parts.push(tone.close);
 
     return { text: parts.join('\n'), used: uniq(used), missing: uniq(missing), variant: variant.name, variantId: variant.id };
@@ -559,21 +582,25 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
 
     outEl.appendChild(card);
 
+    var qn = norm(q);
+    var ue = /هالات|تحت العين|تحت عيني|غور تحت العين/.test(qn);
+    var ep = ue ? eyeCase(qn) : '';
     var pk = phoneKey(q);
-    if (pk && PHONE[pk]) {
-      var plines = [], pids = PHONE[pk].ids, pi, pf;
+    var eyeIds = ue ? (ep ? ['eyeTree', ep] : ['eyeTree']) : null;
+    if ((ue && eyeIds.length) || (pk && PHONE[pk])) {
+      var plines = [], pids = ue ? eyeIds : PHONE[pk].ids, pi, pf;
       for (pi = 0; pi < pids.length; pi++) {
         pf = pick(pids[pi]);
         if (pf) plines.push(pf.text);
       }
       if (plines.length) {
-        plines.push('تحب أحجزلك ميعاد؟');
+        plines.push(ue && !ep ? EYE_ASK : 'تحب أحجزلك ميعاد؟');
         var ptxt = plines.join('\n');
         var pc = document.createElement('div');
         pc.className = 'card';
         var pm = document.createElement('div');
         pm.className = 'meta';
-        pm.innerHTML = '<span class="tag">رد تليفون</span><span class="tag">' + PHONE[pk].name + '</span><span class="tag">' + plines.length + ' سطور</span>';
+        pm.innerHTML = '<span class="tag">رد تليفون</span><span class="tag">' + (ue ? 'تحت العين' : PHONE[pk].name) + '</span><span class="tag">' + plines.length + ' سطور</span>';
         pc.appendChild(pm);
         var pp = document.createElement('p');
         pp.className = 'reply';
@@ -588,7 +615,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
         pc.appendChild(pa);
         var ps = document.createElement('p');
         ps.className = 'src';
-        ps.innerHTML = 'من المنشور: ' + uniq(PHONE[pk].ids.map(function (id) { return FACTS[id] && FACTS[id].src; })).map(function (s) { return '<span>' + s + '</span>'; }).join('');
+        ps.innerHTML = 'من المنشور: ' + uniq(pids.map(function (id) { return FACTS[id] && FACTS[id].src; })).map(function (s) { return '<span>' + s + '</span>'; }).join('');
         pc.appendChild(ps);
         outEl.appendChild(pc);
       }
