@@ -81,6 +81,13 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     pulseByBranch:{ text: 'النبضة والباكدجات بتختلف حسب الفرع: كانديلا (المهندسين · مصر الجديدة · زايد) النبضة ١ جنيه والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ · طنطا النبضة ٨٠ قرش والباكدجات من ٧٥٠ لـ ٥٠٠٠ · الإسكندرية بالمنطقة من ١٠٠ لـ ١٥٠٠ جنيه', chk: ['١ جنيه للنبضة', '٨٠ قرش للنبضة'], src: 'إزالة الشعر' },
     laserDays:{ text: 'الليزر شغال كل يوم ما عدا التجمع الخامس', chk: ['ما عدا التجمع الخامس'], src: 'مواعيد الليزر' },
     booking:  { text: 'الحجز على جروب الواتس لتحديد الميعاد أو في الفرع', chk: ['جروب الواتس'], src: 'الحجز' },
+    injSkin:{ text: 'سكين بوستر: من ٣١٠٠ جنيه لحد RRS، وRRS أعلى نوع في السكين بوستر', chk: ['من ٣١٠٠ جنيه لحد RRS'], src: 'عروض الحقنة' },
+    injRRS:{ text: 'RRS Long Lasting: من ٧٦٠٠ جنيه بدل ٩٠٠٠', chk: ['من ٧٦٠٠ جنيه بدل ٩٠٠٠'], src: 'عروض الحقنة' },
+    injBotoxK:{ text: 'بوتوكس كوري: من ٤٢٠٠ جنيه لـ ٥٠ وحدة', chk: ['من ٤٢٠٠ جنيه لـ ٥٠ وحدة'], src: 'عروض الحقنة' },
+    injBotoxUS:{ text: 'بوتوكس أمريكي أو إيرلندي: من ٦٠٠٠ جنيه لـ ٦٠ وحدة', chk: ['من ٦٠٠٠ جنيه لـ ٦٠ وحدة'], src: 'عروض الحقنة' },
+    injBotoxType:{ text: 'النوع حسب كشف الدكتور أو اختيار العميل', chk: ['حسب كشف الدكتور أو اختيار العميل'], src: 'عروض الحقنة' },
+    injFiller:{ text: 'الفيلر: من ٦٤٠٠ جنيه، والأنواع سويسري وإيطالي وفرنسي', chk: ['من ٦٤٠٠ جنيه'], src: 'عروض الحقنة' },
+    injOffer50:{ text: 'العرض: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية', chk: ['حقنتين بسعر واحدة'], src: 'عروض الحقنة' },
     fillerAreas:{ text: 'الفيلر في أي مكان في الوش ما عدا الجبهة وتحت العين — تحت العين ممكن lifting لو فيه تجويف، والجبهة علاجها بوتوكس', chk: ['الجبهة', 'تحت العين'], src: 'قاعدة الفيلر' },
     endoOne: { text: 'منطقة واحدة (رقبة أو تحديد فك): ١٥٠٠٠ جنيه', chk: ['١٥٠٠٠'], src: 'الإندوليفت' },
     endoNeck: { text: 'رقبة + تحديد فك مع بعض: ١٨٠٠٠ جنيه', chk: ['١٨٠٠٠'], src: 'الإندوليفت' },
@@ -148,6 +155,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
   var CATS = [
     { id: 'laser', name: 'ليزر', k: ['ليزر', 'نبضه', 'نبضات', 'باكدج', 'باكيج', 'ازاله الشعر', 'شعر', 'كلف', 'نمش', 'تصبغ', 'فراكشنال', 'كربون'] },
     { id: 'endolift', name: 'اندوليفت', k: ['اندوليفت', 'اندو ليفت', 'endolift', 'شد', 'ترهل', 'فك', 'لغد'] },
+    { id: 'injection', name: 'عروض الحقنة', k: ['بوتوكس', 'بوتكس', 'botox', 'سكين بوستر', 'سيل بوستر', 'سل بوستر', 'سكن بوستر', 'rrs', 'حقنه', 'حقنة', 'يونت', 'وحده', 'وحدة'] },
     { id: 'offer', name: 'فيلر وعروض', k: ['فيلر', 'سيل بوستر', 'سل بوستر', 'تحت العين', 'عروض', 'عرض', 'ديسمبر', 'ديسيمبر', 'حقنه'] },
     { id: 'skin', name: 'تنظيف بشرة', k: ['تنظيف', 'بشره', 'مسام', 'رؤوس سودا', 'دهون'] },
     { id: 'dental', name: 'أسنان كشف', k: ['اسنان', 'سنان', 'كشف اسنان', 'ضرس', 'جير', 'حشو', 'تقويم', 'زرع'] },
@@ -178,6 +186,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     { id: 'push', name: 'إلحاح بيعي', bullets: ['🔥', '⏳', '💫'], ask: false, push: true }
   ];
   var ASK = {
+    injection: 'تحب أحجزلك ميعاد وأقولك النوع المناسب؟ 💬',
     offer: 'تحب تفاصيل أكتر عن العرض؟ 💬',
     laser: 'أي منطقة في بالك؟ 💬',
     endolift: 'تحب نبدأ بالوش ولا تحديد الفك؟ 💬',
@@ -188,6 +197,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     general: 'قوليلي الخدمة اللي تهمك 💬'
   };
   var PUSH = {
+    injection: 'العرض حقنتين بسعر واحدة — قولي النوع اللي في بالك وأنا أظبطلك الميعاد ⏳',
     laser: 'الحجز على جروب الواتس لتحديد الميعاد، وده أسرع طريق تمسك ميعادك ⏳',
     endolift: 'احجز بدري عشان تلحق مناسبتك، النتيجة مش فورية ⏳',
     skin: 'دوام الفرع من ١٢ لـ ٨، أكّد ميعادك قبل ما تيجي ⏳',
@@ -221,6 +231,40 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
   }
   function pick(id) { var f = FACTS[id]; return f && ok(f) ? f : null; }
   function pickArea(a) { return a && ok(a) ? a : null; }
+
+  /* ---------- عروض الحقنة (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦) ---------- */
+  var PHONE = {
+    rrs: { name: 'RRS Long Lasting', ids: ['injRRS', 'injSkin', 'injOffer50'] },
+    eyeu: { name: 'سكين بوستر تحت العين', ids: ['offerEye', 'injOffer50'] },
+    botox: { name: 'بوتوكس', ids: ['injBotoxK', 'injBotoxUS', 'injBotoxType', 'injOffer50'] },
+    skin: { name: 'سكين بوستر', ids: ['injSkin', 'injRRS', 'injOffer50'] },
+    filler: { name: 'فيلر', ids: ['injFiller', 'injOffer50'] }
+  };
+  function phoneKey(q) {
+    var t = norm(q);
+    if (/rrs/.test(t)) return 'rrs';
+    if (/بوتوكس|بوتكس|botox/.test(t)) return 'botox';
+    if (/تحت العين|هالات/.test(t) && /سكين|سيل بوستر|سل بوستر|سكن بوستر/.test(t)) return 'eyeu';
+    if (/سكين بوستر|سيل بوستر|سل بوستر|سكن بوستر/.test(t)) return 'skin';
+    if (/فيلر/.test(t)) return 'filler';
+    return '';
+  }
+  function injTargets(q) {
+    var t = norm(q), out = [], k = phoneKey(q);
+    if (k === 'rrs') { out.push('injRRS', 'injSkin'); return out; }
+    if (k === 'botox') {
+      var kori = /كوري|كورى/.test(t), west = /امريكي|ايرلندي|اميركي/.test(t);
+      if (kori) out.push('injBotoxK');
+      if (west) out.push('injBotoxUS');
+      if (!kori && !west) out.push('injBotoxK', 'injBotoxUS');
+      out.push('injBotoxType');
+      return out;
+    }
+    if (k === 'eyeu') return ['offerEye'];
+    if (k === 'skin') return ['injSkin'];
+    if (k === 'filler') return ['injFiller'];
+    return out;
+  }
 
   /* ---------- توليد الرد ---------- */
   function build(qRaw, catId, toneId, vIdx) {
@@ -269,14 +313,27 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
       if (asksDiscount) add(pick('endoNoDisc'));
       add(pick('endoResult'));
       if (asksInstallment) raw('التقسيط متاح، ومبلغ القسط بيتأكد من الفرع', 'قاعدة التقسيط');
+    } else if (cat === 'injection') {
+      var injIds = injTargets(q), ii;
+      if (!injIds.length) injIds = ['injSkin', 'injBotoxK', 'injBotoxUS', 'injFiller', 'injRRS'];
+      for (ii = 0; ii < injIds.length; ii++) add(pick(injIds[ii]));
+      add(pick('injOffer50'));
+      if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
     } else if (cat === 'offer') {
       /* العرض على فيلر الشفايف بس. أي نوع فيلر تاني بياخد سعره العادي من الشيت. */
       var skinBooster = /سكين بوستر|سكين|سكن بوستر/.test(q);
       var f = null, fi;
       for (fi = 0; fi < FILLERS.length; fi++) if (hasAny(q, FILLERS[fi].k)) { f = FILLERS[fi]; break; }
       if (skinBooster) {
-        add(pick('offerEye'));
+        if (/تحت العين|هالات/.test(q)) add(pick('offerEye'));
+        add(pick('injSkin'));
+        if (/rrs/.test(q)) add(pick('injRRS'));
+        add(pick('injOffer50'));
         add(pick('offerEnd'));
+      } else if (/بوتوكس|بوتكس|rrs/.test(q)) {
+        var injIds2 = injTargets(q), jj;
+        for (jj = 0; jj < injIds2.length; jj++) add(pick(injIds2[jj]));
+        add(pick('injOffer50'));
       } else if (f && !f.offer) {
         for (fi = 0; fi < f.ids.length; fi++) add(pick(f.ids[fi]));
         add(pick('offerScope'));
@@ -284,7 +341,8 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
         if (asksInstallment) { add(pick('installment')); add(pick('installmentAsk')); }
       } else {
         add(pick('offerFiller'));
-        add(pick('offerEye'));
+        if (/تحت العين|هالات|سكين|سيل بوستر/.test(q)) add(pick('offerEye'));
+        if (/فيلر/.test(q)) { add(pick('injFiller')); add(pick('injOffer50')); }
         if (/جبهة|جبهه|تحت العين|فين يتحقن|مكان الحقن/.test(q)) add(pick('fillerAreas'));
         if (asksInstallment || asksDiscount) add(pick('offerNoFin'));
         add(pick('offerEnd'));
@@ -370,7 +428,8 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
   function detectCat(q) {
     var t = norm(q), best = 'general', score = 0, i, j, scores = {};
     if (!t) return 'general';
-    if (/فيلر|سيل بوستر|سل بوستر/.test(t)) return 'offer';
+    if (/بوتوكس|بوتكس|botox|rrs|سكين بوستر|سيل بوستر|سل بوستر|سكن بوستر/.test(t)) return 'injection';
+    if (/فيلر/.test(t)) return 'offer';
     for (i = 0; i < CATS.length; i++) {
       var c = CATS[i], s = 0;
       for (j = 0; j < c.k.length; j++) if (t.indexOf(norm(c.k[j])) > -1) s += norm(c.k[j]).length;
@@ -406,7 +465,7 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     tonesEl.appendChild(b);
   });
 
-  var EXAMPLES = ['بكام ليزر الوجه؟', 'الاندوليفت بكام؟', 'عرض الفيلر بكام؟', 'بكام سكين بوستر تحت العين؟', 'عندكم تقسيط؟', 'فرع المهندسين فين؟', 'بكام كشف الأسنان؟', 'تنظيف البشرة بكام؟', 'باكدج إزالة الشعر بكام؟'];
+  var EXAMPLES = ['بكام البوتوكس؟', 'سكين بوستر RRS بكام؟', 'الفيلر بكام؟', 'بكام ليزر الوجه؟', 'الاندوليفت بكام؟', 'عرض الفيلر بكام؟', 'بكام سكين بوستر تحت العين؟', 'عندكم تقسيط؟', 'فرع المهندسين فين؟', 'بكام كشف الأسنان؟', 'تنظيف البشرة بكام؟', 'باكدج إزالة الشعر بكام؟'];
   EXAMPLES.forEach(function (x) {
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = x;
@@ -499,6 +558,41 @@ body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma
     }
 
     outEl.appendChild(card);
+
+    var pk = phoneKey(q);
+    if (pk && PHONE[pk]) {
+      var plines = [], pids = PHONE[pk].ids, pi, pf;
+      for (pi = 0; pi < pids.length; pi++) {
+        pf = pick(pids[pi]);
+        if (pf) plines.push(pf.text);
+      }
+      if (plines.length) {
+        plines.push('تحب أحجزلك ميعاد؟');
+        var ptxt = plines.join('\n');
+        var pc = document.createElement('div');
+        pc.className = 'card';
+        var pm = document.createElement('div');
+        pm.className = 'meta';
+        pm.innerHTML = '<span class="tag">رد تليفون</span><span class="tag">' + PHONE[pk].name + '</span><span class="tag">' + plines.length + ' سطور</span>';
+        pc.appendChild(pm);
+        var pp = document.createElement('p');
+        pp.className = 'reply';
+        pp.textContent = ptxt;
+        pc.appendChild(pp);
+        var pa = document.createElement('div');
+        pa.className = 'acts';
+        var pcb = document.createElement('button');
+        pcb.type = 'button'; pcb.className = 'btn primary'; pcb.textContent = 'انسخ رد التليفون';
+        pcb.onclick = function () { copyText(ptxt, pcb); };
+        pa.appendChild(pcb);
+        pc.appendChild(pa);
+        var ps = document.createElement('p');
+        ps.className = 'src';
+        ps.innerHTML = 'من المنشور: ' + uniq(PHONE[pk].ids.map(function (id) { return FACTS[id] && FACTS[id].src; })).map(function (s) { return '<span>' + s + '</span>'; }).join('');
+        pc.appendChild(ps);
+        outEl.appendChild(pc);
+      }
+    }
   }
 
   function copyText(txt, btn) {
