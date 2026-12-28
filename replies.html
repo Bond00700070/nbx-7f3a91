@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>الردود الجاهزة، أداة نبض</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#251f21;-webkit-text-size-adjust:100%}
+body{font-family:"KMR Melange Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 48px;min-height:100vh}
+.bar{display:flex;align-items:center;gap:12px;padding:18px 0 10px;border-bottom:1px solid #eae9ea;margin-bottom:6px;position:sticky;top:0;background:#fff;z-index:5}
+.bar h1{font-size:19px;margin:0;font-weight:600;flex:1}
+.back{font-size:13px;color:#585254;text-decoration:none;border:1px solid #eae9ea;border-radius:20px;padding:7px 12px;white-space:nowrap}
+.sub{margin:10px 0 0;font-size:13.5px;color:#585254;line-height:1.75}
+.search{width:100%;margin:14px 0 4px;padding:12px 14px;border:1px solid #eae9ea;border-radius:14px;font:inherit;font-size:14.5px}
+.search:focus{outline:none;border-color:#73a89a;box-shadow:0 0 0 3px rgba(115,168,154,.18)}
+.grp{margin:22px 0 0}
+.grp h2{font-size:14px;color:#0F4C5C;margin:0 0 8px;font-weight:700}
+.card{border:1px solid #eae9ea;border-radius:16px;padding:14px 15px 14px;margin:10px 0 0;background:#fff}
+.card h3{margin:0 0 8px;font-size:14.5px;font-weight:700}
+.txt{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.85;word-break:break-word}
+.ph{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#f6f8f7;white-space:pre-wrap;font-size:13.5px;line-height:1.8}
+.ph b{display:block;font-size:11.5px;color:#3f6b60;margin-bottom:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 0}
+.btn{min-height:38px;padding:8px 14px;border:1px solid #0F4C5C;border-radius:20px;background:#fff;color:#0F4C5C;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn.primary{background:#0F4C5C;color:#fff}
+.src{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;font-size:11.5px;color:#585254}
+.src span{background:#eef4f2;color:#3f6b60;border-radius:9px;padding:1px 7px;font-weight:600}
+.warn{margin:8px 0 0;font-size:12px;color:#7a5a12;font-weight:600}
+.hide{display:none}
+.foot{margin:26px 0 0;padding-top:12px;border-top:1px solid #eae9ea;font-size:11.5px;color:#585254;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"><a class="back" href="index.html">الأداة</a><h1>الردود الجاهزة</h1></div>
+  <p class="sub">كل الردود اللي اتبنت في الشغل ده في مكان واحد: عروض الحقنة · تحت العين · الليزر · البشرة · الأسنان · التقسيط · المواعيد · الرد على «غالي» · المتابعة · دعوة الحجز. كل رد فيه نسخة للرسالة ونسخة للمكالمة، وكل رقم فيه من المرجع المنشور بس — الصفحة بتقارن الأرقام بالمرجع وقت الفتح.</p>
+  <input class="search" id="s" type="search" placeholder="دوّر بالاسم أو بالكلمة: بوتوكس · هالات · تقسيط · أسنان" aria-label="دوّر في الردود">
+  <div id="out"></div>
+  <p class="foot">الردود دي صياغات جاهزة من الأرقام المنشورة في المرجع (نبض). أي رقم مش موجود في المرجع بيتحط عليه تحذير بدل ما يتبعت. الرد النهائي للعميلة مسؤولية اللي بيبعته.</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var REPLIES = [
+    { g: 'عروض الحقنة (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'بوتوكس — عرض الحقنة',
+      social: 'أهلاً بيك في نبض 🌿\n• البوتوكس الكوري: من ٤٢٠٠ جنيه لـ ٥٠ وحدة\n• والأمريكي أو الإيرلندي: من ٦٠٠٠ جنيه لـ ٦٠ وحدة\n• النوع بيتحدد حسب كشف الدكتور أو اختيارك\n• والعرض: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\nتحب أحجزلك ميعاد؟',
+      phone: '«البوتوكس الكوري من ٤٢٠٠ جنيه لـ ٥٠ وحدة.»\n«والأمريكي والإيرلندي من ٦٠٠٠ جنيه لـ ٦٠ وحدة.»\n«النوع حسب كشف الدكتور أو اختيارك.»\n«والعرض حقنتين بسعر واحدة — الحقنة التانية هدية.»',
+      chk: ['من ٤٢٠٠ جنيه لـ ٥٠ وحدة', 'من ٦٠٠٠ جنيه لـ ٦٠ وحدة', 'حقنتين بسعر واحدة'], src: ['عروض الحقنة'] },
+
+    { g: 'عروض الحقنة (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'سكين بوستر — عرض الحقنة',
+      social: 'أهلاً بيك في نبض 🌿\n• السكين بوستر عندنا من ٣١٠٠ جنيه لحد RRS، وRRS أعلى نوع في السكين بوستر\n• والعرض: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\nتحب أحجزلك ميعاد؟',
+      phone: '«سكين بوستر عندنا من ٣١٠٠ جنيه لحد RRS، وRRS أعلى نوع في السكين بوستر.»\n«والعرض دلوقتي حقنتين بسعر واحدة — الحقنة التانية هدية.»\n«تحب أحجزلك ميعاد؟»',
+      chk: ['من ٣١٠٠ جنيه لحد RRS', 'حقنتين بسعر واحدة'], src: ['عروض الحقنة'] },
+
+    { g: 'عروض الحقنة (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'فيلر — عرض الحقنة',
+      social: 'أهلاً بيك في نبض 🌿\n• الفيلر عندنا من ٦٤٠٠ جنيه، والأنواع سويسري وإيطالي وفرنسي\n• والعرض: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\nتحب أحجزلك ميعاد؟',
+      phone: '«الفيلر عندنا من ٦٤٠٠ جنيه، والأنواع سويسري وإيطالي وفرنسي.»\n«والعرض حقنتين بسعر واحدة — الحقنة التانية هدية.»\n«تحب أحجزلك ميعاد؟»',
+      chk: ['من ٦٤٠٠ جنيه', 'حقنتين بسعر واحدة'], src: ['عروض الحقنة'] },
+
+    { g: 'عروض الحقنة (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'RRS Long Lasting — عرض الحقنة',
+      social: 'أهلاً بيك في نبض 🌿\n• RRS Long Lasting عندنا من ٧٦٠٠ جنيه بدل ٩٠٠٠\n• وده أعلى نوع في السكين بوستر\n• والعرض: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\nتحب أحجزلك ميعاد؟',
+      phone: '«RRS Long Lasting عندنا من ٧٦٠٠ جنيه بدل ٩٠٠٠.»\n«وده أعلى نوع في السكين بوستر.»\n«والعرض حقنتين بسعر واحدة — الحقنة التانية هدية.»',
+      chk: ['من ٧٦٠٠ جنيه بدل ٩٠٠٠', 'حقنتين بسعر واحدة'], src: ['عروض الحقنة'] },
+
+    { g: 'تحت العين (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'الشجرة — إيه اللي يتحل بإيه',
+      social: 'تحت العين بيتحدد حسب الحالة:\n• تصبغات (لون أو بقع أو شعيرات) → RRS Eye\n• تجويف خفيف → سكين بوستر تحت العين\n• تجويف عميق → فيلر أي نوع (جولد · جي بي · إيطالي · سويسري)\n• ترهل أو تهدل → فيلر\nالحالة عندك إيه: تصبغ في اللون، تجويف خفيف، تجويف عميق، ولا ترهل؟ 💬',
+      phone: '«تحت العين بيتحدد حسب الحالة: التصبغات ليها RRS Eye، والتجويف الخفيف ليه سكين بوستر تحت العين، والتجويف العميق ليه فيلر.»\n«والترهل أو التهدل ليه فيلر كمان.»\n«الحالة عندك إيه: تصبغ، تجويف خفيف، تجويف عميق، ولا ترهل؟»',
+      chk: ['تجويف خفيف', 'تجويف عميق'], src: ['شجرة تحت العين'] },
+
+    { g: 'تحت العين (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'تصبغات تحت العين',
+      social: 'تحت العين لو السبب تصبغات (لون أو بقع أو شعيرات) فالحل RRS Eye:\n• RRS Eye: أساسي ٣٠٠٠ جنيه · عرض ٢٤٠٠ جنيه\nتحب أحجزلك كشف يحدد الحالة؟',
+      phone: '«لو تحت العين تصبغات، بنمشي على RRS Eye.»\n«أساسي ٣٠٠٠ جنيه، وعرضه ٢٤٠٠ جنيه.»\n«تحب أحجزلك ميعاد؟»',
+      chk: ['rrs eye', '٢٤٠٠'], src: ['شجرة تحت العين', 'شيت الأسعار'] },
+
+    { g: 'تحت العين (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'تجويف خفيف تحت العين',
+      social: 'لو التجويف خفيف، الحل سكين بوستر تحت العين:\n• سكين بوستر تحت العين: ٢٤٠٠ جنيه بدل ٣٠٠٠ جنيه\nتحب أحجزلك ميعاد؟',
+      phone: '«لو التجويف خفيف، بنمشي على سكين بوستر تحت العين.»\n«٢٤٠٠ جنيه بدل ٣٠٠٠ جنيه.»\n«تحب أحجزلك ميعاد؟»',
+      chk: ['٢٤٠٠', '٣٠٠٠'], src: ['شجرة تحت العين', 'عروض ديسمبر ٢٠٢٦'] },
+
+    { g: 'تحت العين (تأكيد حسين ٢٨ ديسمبر ٢٠٢٦)', n: 'تجويف عميق أو ترهل تحت العين',
+      social: 'لو التجويف عميق أو فيه ترهل أو تهدل، الحل فيلر تحت العين:\n• فيلر تحت العين: أساسي ٧٠٠٠ جنيه · عرض ٥٦٠٠ جنيه\nوالنوع بيتحدد في الكشف (جولد · جي بي · إيطالي · سويسري).\nتحب أحجزلك ميعاد؟',
+      phone: '«لو التجويف عميق أو فيه ترهل، بنمشي على فيلر تحت العين.»\n«أساسي ٧٠٠٠ جنيه، وعرضه ٥٦٠٠ جنيه.»\n«والنوع بيتحدد في الكشف.»',
+      chk: ['٧٠٠٠', '٥٦٠٠'], src: ['شجرة تحت العين', 'شيت الأسعار'] },
+
+    { g: 'الليزر', n: 'أسعار المناطق',
+      social: 'أهلاً بيك في نبض 🌿 أسعار الليزر بالمنطقة:\n• الوجه: من ٢٠٠ لـ ٣٠٠ جنيه\n• البكيني: من ١٥٠ لـ ٣٠٠ جنيه\n• اندر آرم: من ١٠٠ لـ ١٥٠ جنيه\n• نصف الذراع: من ٥٠٠ لـ ٦٠٠ جنيه\n• نصف الرجل: ١٠٠٠ جنيه\n• الرجل كاملة: ١٥٠٠ جنيه\n• توتال بادي: ٣٠٠٠ جنيه\nقوليلي المنطقة اللي في بالك والفرع وأنا أقولك الرقم بالظبط ✅',
+      phone: '«الليزر بالمنطقة: الوجه من ٢٠٠ لـ ٣٠٠، والبكيني من ١٥٠ لـ ٣٠٠، واندر آرم من ١٠٠ لـ ١٥٠.»\n«ونصف الذراع من ٥٠٠ لـ ٦٠٠، والرجل كاملة ١٥٠٠، والتوتال بادي ٣٠٠٠ جنيه.»\n«أنهي منطقة في بالك؟»',
+      chk: ['من ٢٠٠ لـ ٣٠٠', 'من ١٥٠ لـ ٣٠٠', 'من ١٠٠ لـ ١٥٠', 'من ٥٠٠ لـ ٦٠٠', 'توتال body'], src: ['أسعار المناطق'] },
+
+    { g: 'الليزر', n: 'إزالة الشعر — النبضة والباكدج حسب الفرع',
+      social: 'أهلاً بيك في نبض 🌿 إزالة الشعر بتختلف حسب الفرع:\n• كانديلا (المهندسين · مصر الجديدة · زايد): النبضة ١ جنيه، والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ جنيه\n• طنطا: النبضة ٨٠ قرش، والباكدجات من ٧٥٠ لـ ٥٠٠٠ جنيه\n• الإسكندرية: بالمنطقة، من ١٠٠ لـ ١٥٠٠ جنيه\nقوليلي فرعك وأنا أقولك الرقم بالظبط ✅',
+      phone: '«في كانديلا النبضة بجنيه، والباكدجات من ٣١٠٠ لـ ١٠٠٠٠ جنيه.»\n«وفي طنطا النبضة بـ٨٠ قرش، والباكدجات من ٧٥٠ لـ ٥٠٠٠.»\n«والإسكندرية بالمنطقة من ١٠٠ لـ ١٥٠٠ جنيه.»\n«فرعك إيه؟»',
+      chk: ['١ جنيه للنبضة', '٨٠ قرش للنبضة'], src: ['إزالة الشعر'] },
+
+    { g: 'البشرة', n: 'تنظيف البشرة (هيدروفيشيال)',
+      social: 'أهلاً بيك في نبض 🌿 تنظيف البشرة (هيدروفيشيال):\n• طنطا: كشف تكنشن ٤٥٠ جنيه، والجهاز من ٧٥٠ جنيه\n• باقي الفروع: ٧٥٠ جنيه من غير كشف\n• الجهاز متاح في كل الفروع ما عدا التجمع الخامس\nدوام الفرع من ١٢ ظهرًا لـ ٨ مساءً، أكّد الميعاد قبل ما تيجي ✅',
+      phone: '«تنظيف البشرة في طنطا: كشف تكنشن ٤٥٠ جنيه والجهاز من ٧٥٠.»\n«وفي باقي الفروع ٧٥٠ جنيه من غير كشف.»\n«الجهاز مش متاح في التجمع الخامس.»\n«تحب أحجزلك ميعاد؟»',
+      chk: ['الكشف ٤٥٠ جنيه', 'هيدروفيشيال'], src: ['تنظيف البشرة'] },
+
+    { g: 'الأسنان', n: 'كشف الأسنان',
+      social: 'أهلاً بيك في نبض 🌿 كشف الأسنان:\n• المهندسين ومصر الجديدة: ٢٠٠ جنيه\n• طنطا والإسكندرية: ٢٥٠ جنيه بدل ٣٠٠، وصالح ٦ شهور من تاريخه\n• مفيش كشف أسنان في زايد والتجمع الخامس\nتحب أحجزلك في فرع إيه؟',
+      phone: '«الكشف ٢٠٠ جنيه في المهندسين ومصر الجديدة.»\n«وفي طنطا والإسكندرية ٢٥٠ جنيه بدل ٣٠٠، وصالح ٦ شهور.»\n«مفيش أسنان في زايد والتجمع الخامس.»',
+      chk: ['٢٠٠ جنيه', '٢٥٠ جنيه'], src: ['كشف الأسنان'] },
+
+    { g: 'الأسنان', n: 'تنظيف الجير',
+      social: 'أهلاً بيك في نبض 🌿 تنظيف الجير:\n• القاهرة (المهندسين ومصر الجديدة): ٥٥٠ جنيه، ومع التلميع ٦٥٠ جنيه\n• طنطا والإسكندرية: من ٧٠٠ لـ ١٠٠٠ جنيه حسب الحالة\nتحب أحجزلك كشف؟',
+      phone: '«تنظيف الجير ٥٥٠ جنيه، ومع التلميع ٦٥٠.»\n«وفي طنطا والإسكندرية من ٧٠٠ لـ ١٠٠٠ جنيه حسب الحالة.»',
+      chk: ['تنظيف جير', 'تنظيف جير وتلميع'], src: ['أسنان'] },
+
+    { g: 'الفلوس', n: 'التقسيط',
+      social: 'أهلاً بيك في نبض 🌿 التقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر، ومبلغ القسط بيتحدد في الفرع حسب الخدمة.\nابعتلي اسم الخدمة والفرع وأنا أقولك التفاصيل ✅',
+      phone: '«التقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر.»\n«ومبلغ القسط بيتحدد في الفرع حسب الخدمة.»\n«الخدمة اللي في بالك إيه؟»',
+      chk: ['٣٠٠٠', 'التقسيط'], src: ['قاعدة التقسيط'] },
+
+    { g: 'الفلوس', n: 'الرد على «غالي»',
+      social: 'سؤالك في محله 🙏 خليني أوضّحلك الأرقام:\n• العرض دلوقتي: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\n• والتقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر\n• والأسعار اللي بقولها كلها من الشيت المنشور، ومش برقم من عندي\nلو حابب أقولك أقرب ميعاد في فرعك، ابعتلي اسم الفرع 💬',
+      phone: '«سؤالك في محله، خليني أوضّحلك.»\n«العرض دلوقتي حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية.»\n«والتقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر.»',
+      chk: ['حقنتين بسعر واحدة', '٣٠٠٠'], src: ['عروض الحقنة', 'قاعدة التقسيط'] },
+
+    { g: 'المواعيد والحجز', n: 'المواعيد والفروع',
+      social: 'أهلاً بيك في نبض 🌿 دوام الفرع من ١٢ ظهرًا لـ ٨ مساءً، وعندنا ٦ فروع: مصر الجديدة · المهندسين · التجمع الخامس · زايد (مول تريفيوم) · طنطا · الإسكندرية (جليم).\nالحجز على جروب الواتس لتحديد الميعاد أو في الفرع.\nابعتلي الفرع اللي يناسبك واليوم وأنا أظبطلك الميعاد ✅',
+      phone: '«الفرع شغال من ١٢ ظهرًا لـ ٨ مساءً.»\n«وعندنا ٦ فروع: مصر الجديدة، المهندسين، التجمع الخامس، زايد، طنطا، والإسكندرية.»\n«الحجز على جروب الواتس أو في الفرع.»',
+      chk: ['١٢ ظهرًا', 'جروب الواتس'], src: ['مواعيد العمل', 'الحجز'] },
+
+    { g: 'المواعيد والحجز', n: 'المتابعة',
+      social: 'مساء الفل 🌿 بعتلك تاني عشان أسهّلك الحجز.\nالأسعار اللي بعتهالك كلها من الشيت المنشور، ولو حابب تعرف التفاصيل الكاملة لخدمتك قولي وأنا أبعتها.\nابعتلي اسمك والفرع وأنا أظبطلك الميعاد على طول 📲',
+      phone: '«مساء الفل، بعتلك تاني عشان أسهّلك الحجز.»\n«لو حابب تفاصيل أكتر عن الخدمة قولي وأنا أبعتها.»\n«ابعتلي اسمك والفرع وأنا أظبطلك الميعاد.»',
+      chk: ['جروب الواتس'], src: ['الحجز'] },
+
+    { g: 'المواعيد والحجز', n: 'دعوة للحجز',
+      social: 'جاهزين نحجزلك 🤍\n• العرض دلوقتي: حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية\n• والتقسيط متاح في أي خدمة بـ٣٠٠٠ جنيه أو أكتر\n• والدوام من ١٢ ظهرًا لـ ٨ مساءً\nقولي الفرع والميعاد اللي يناسبك وأنا أحجزهولك ✅',
+      phone: '«جاهزين نحجزلك.»\n«العرض حقنتين بسعر واحدة — خصم ٥٠٪ والحقنة التانية هدية.»\n«والدوام من ١٢ ظهرًا لـ ٨ مساءً.»\n«قولي الفرع والميعاد.»',
+      chk: ['حقنتين بسعر واحدة', '١٢ ظهرًا'], src: ['عروض الحقنة', 'مواعيد العمل'] }
+  ];
+
+  var out = document.getElementById('out');
+  var sEl = document.getElementById('s');
+  var REFTEXT = '', refState = 'loading';
+
+  function okR(r) {
+    if (refState !== 'ok') return true;
+    for (var i = 0; i < r.chk.length; i++) if (REFTEXT.indexOf(r.chk[i]) === -1) return false;
+    return true;
+  }
+  function copy(txt, btn, label) {
+    var done = function () { btn.textContent = 'اتنسخ ✅'; setTimeout(function () { btn.textContent = label; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb);
+    else fb();
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'اختار النص وانسخه'; }
+      ta.remove();
+    }
+  }
+
+  function render() {
+    var q = (sEl.value || '').trim().toLowerCase();
+    out.replaceChildren();
+    var lastG = '';
+    var shown = 0;
+    REPLIES.forEach(function (r) {
+      var hay = (r.n + ' ' + r.g + ' ' + r.social + ' ' + r.phone).toLowerCase();
+      if (q && hay.indexOf(q) === -1) return;
+      shown++;
+      if (r.g !== lastG) {
+        lastG = r.g;
+        var h = document.createElement('div');
+        h.className = 'grp';
+        h.innerHTML = '<h2>' + r.g + '</h2>';
+        out.appendChild(h);
+      }
+      var c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = '<h3>' + r.n + '</h3>';
+      var p = document.createElement('p');
+      p.className = 'txt';
+      p.textContent = r.social;
+      c.appendChild(p);
+
+      var a1 = document.createElement('div');
+      a1.className = 'acts';
+      var b1 = document.createElement('button');
+      b1.type = 'button'; b1.className = 'btn primary'; b1.textContent = 'انسخ الرد';
+      b1.onclick = function () { copy(r.social, b1, 'انسخ الرد'); };
+      a1.appendChild(b1);
+      c.appendChild(a1);
+
+      var ph = document.createElement('div');
+      ph.className = 'ph';
+      var phb = document.createElement('b');
+      phb.textContent = 'رد تليفون';
+      ph.appendChild(phb);
+      ph.appendChild(document.createTextNode(r.phone));
+      c.appendChild(ph);
+
+      var a2 = document.createElement('div');
+      a2.className = 'acts';
+      var b2 = document.createElement('button');
+      b2.type = 'button'; b2.className = 'btn'; b2.textContent = 'انسخ رد التليفون';
+      b2.onclick = function () { copy(r.phone, b2, 'انسخ رد التليفون'); };
+      a2.appendChild(b2);
+      c.appendChild(a2);
+
+      if (!okR(r)) {
+        var w = document.createElement('p');
+        w.className = 'warn';
+        w.textContent = '⚠️ فيه رقم في الرد ده مش موجود في المرجع المنشور دلوقتي — راجعه قبل ما تبعته.';
+        c.appendChild(w);
+      }
+
+      var src = document.createElement('p');
+      src.className = 'src';
+      src.innerHTML = 'من المنشور: ' + r.src.map(function (s) { return '<span>' + s + '</span>'; }).join('');
+      c.appendChild(src);
+      out.appendChild(c);
+    });
+    if (!shown) {
+      var e = document.createElement('p');
+      e.className = 'sub';
+      e.textContent = 'مفيش رد بالكلمة دي. جرّب: بوتوكس · سكين بوستر · فيلر · هالات · ليزر · أسنان · تقسيط.';
+      out.appendChild(e);
+    }
+  }
+
+  sEl.addEventListener('input', render);
+  render();
+
+  Promise.all(['nabd-refs.json', 'index.html'].map(function (u) {
+    return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; });
+  })).then(function (parts) {
+    REFTEXT = parts.join('\n');
+    refState = REFTEXT.length > 5000 ? 'ok' : 'fail';
+    render();
+  });
+})();
+</script>
+</body>
+</html>
