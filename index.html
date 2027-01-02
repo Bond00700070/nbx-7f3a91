@@ -270,6 +270,15 @@ details.libsec[open]>summary{border-bottom:1px solid #f0eeef}
 .dental-fin{font-size:12px;border-radius:8px;padding:2px 7px;background:#f2f8f8;color:#0b5060;border:1px solid #dbe6e7}
 .dental-sub{color:#5c7075;font-size:12px;line-height:1.5}
 .dental-jump{color:#0b57a4;text-decoration:underline}
+
+.area-panel{margin:16px 0 0;border:1px solid #eae9ea;border-radius:16px;padding:12px 14px;background:#fbfaf9}
+.area-panel h2{margin:0 0 8px;font-size:15px;font-weight:600}
+.area-terms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.area-chip{font-size:12px;background:#eef4f2;color:#3f6b60;border-radius:10px;padding:3px 8px}
+.area-card{border-top:1px solid #eae9ea;padding-top:8px;margin-top:8px}
+.area-card h3{margin:0 0 4px;font-size:13.5px;font-weight:600}
+.area-line{margin:3px 0;font-size:12.5px;color:#251f21}
+.area-src{margin:10px 0 0;font-size:11px;color:#585254}
 </style>
 <!-- build:14 -->
 </head>
@@ -2743,6 +2752,67 @@ function answer(entry) {
   return box;
 }
 
+
+/* ---------- خريطة المناطق ---------- */
+const AREAS = [{"id":"face","n":"الوش","terms":["الوش","وجهي","وشي","الوجه","بشرتي"],"cards":["filler","botox","booster","laser","bshara","nadafa","masam"]},{"id":"forehead","n":"الجبهة","terms":["الجبهة","جبهتي","خطوط الجبهة","تجاعيد الجبهة","تكسير الجبهة","جبهتي فيها خطوط"],"cards":["taga3eed","botox"]},{"id":"glabella","n":"بين الحواجب","terms":["بين الحواجب","ما بين الحواجب","خطوط بين الحواجب","الـ11","رقم ١١","خط العبوس","العبوس"],"cards":["taga3eed","botox"]},{"id":"eyearea","n":"حول العين","terms":["حول العين","حوالين العين","جانب العين","رجل الغراب","خطوط العين","تجاعيد حول العين"],"cards":["taga3eed","botox"]},{"id":"under-eye","n":"الهالات","terms":["الهالات","هالات","سواد تحت العين","تحت عيني","غور تحت العين","تجويف تحت العين","عيني مهدودة"],"cards":["halat"]},{"id":"cheeks","n":"الخدود","terms":["الخدود","خدودي","الخد","الوجنة","نفخة الخد","خدود نازلة","خدود فاضية"],"cards":["cheek","filler","tarahol"]},{"id":"temple","n":"الصدغ","terms":["الصدغ","صدغي","الصدغين","فراغ جنب العين","جنب عيني"],"cards":["cheek","filler"]},{"id":"nose","n":"الأنف","terms":["الأنف","مناخيري","المناخير","بوتكس الأنف","عرق المناخير","نقط حوالين المناخير"],"cards":["botox"]},{"id":"lips","n":"الشفايف","terms":["الشفايف","شفايفي","تكبير الشفايف","توريد الشفايف","ترطيب الشفايف","شفايف رفيعة"],"cards":["shafayef","filler"]},{"id":"nasolabial","n":"خط الابتسامة","terms":["خط الابتسامة","النايفولدز","خطوط الابتسامة","خطوط الضحك","الخط اللي جنب الفم"],"cards":["filler"]},{"id":"jaw-chin","n":"الفك واللغد","terms":["اللغد","لغد","دبل تشين","دهون تحت الذقن","تحديد الفك","خط الفك","الذقن","دقن","لغلوغ"],"cards":["nahafa","tarahol"]},{"id":"neck","n":"الرقبة","terms":["الرقبة","رقبتي","ترهل الرقبة","خطوط الرقبة","رقبة تخينة","جلد الرقبة"],"cards":["ra2ba","tarahol"]},{"id":"ears","n":"الودن","terms":["الودن","وداني","الأذن","حلقة الودن"],"cards":[]},{"id":"hair","n":"الشعر وفروة الراس","terms":["الشعر","شعري","فروة الراس","تساقط الشعر","فراغات الشعر","صلع","خفافة الشعر"],"cards":["tasalut"]},{"id":"armpit","n":"الإبط","terms":["الإبط","الابط","تحت الإبط","عرق تحت الإبط","شعر تحت الإبط"],"cards":["araq","shaar"]},{"id":"hands","n":"الإيدين","terms":["الإيدين","ايدي","إيدي","ظهر الإيد","كف إيدي","عروق الإيد"],"cards":["ra2ba"]},{"id":"arms","n":"الزنود","terms":["الزنود","زنودي","الدراع","دراعي","تلاتة الزند","الزنود المرتخية"],"cards":["ra2ba"]},{"id":"belly","n":"البطن والكرش","terms":["البطن","بطني","الكرش","دهون البطن","شد البطن","تخسيس البطن","الخصر"],"cards":["nutrition"]},{"id":"back","n":"الظهر","terms":["الظهر","ضهري","دهون الظهر","ظهر مرتخي","شعر الظهر"],"cards":["shaar"]},{"id":"buttocks","n":"الأرداف","terms":["الأرداف","الارداف","المؤخرة","رفع الأرداف"],"cards":[]},{"id":"thighs","n":"الفخذ","terms":["الفخذ","فخدي","الفخد","فخادي","شعر الفخذ"],"cards":["shaar","ra2ba"]},{"id":"calves","n":"السمانة","terms":["السمانة","سمانة رجلي","شعر السمانة"],"cards":["shaar"]},{"id":"knees","n":"الركب","terms":["الركب","ركبتي","اسمرار الركب","ركبة غامقة"],"cards":[]},{"id":"body","n":"الجسم كله","terms":["الجسم كله","جسمي","الجسم","شد الجسم","نحت الجسم","تخسيس الجسم"],"cards":["shaar","ra2ba","nutrition"]},{"id":"teeth","n":"الأسنان","terms":["الأسنان","سناني","سنان","الضروس","التيز","تبييض الأسنان","وجع الضرس"],"cards":["dental"]}];
+
+function areaScore(a, nq) {
+  let best = 0;
+  for (const t of a.terms) {
+    const nt = norm(t);
+    if (!nt) continue;
+    let s = 0;
+    if (nq === nt) s = 100 + nt.length;
+    else if ((' ' + nq + ' ').includes(' ' + nt + ' ')) s = 40 + nt.length;
+    else {
+      const qw = nq.split(' ').filter((w) => w.length > 2);
+      const tw = nt.split(' ');
+      const hits = qw.filter((w) => tw.indexOf(w) !== -1).length;
+      if (hits >= 2) s = hits * 7;
+    }
+    if (s > best) best = s;
+  }
+  return best;
+}
+
+function areaMatch(q) {
+  const nq = norm(q);
+  if (nq.length < 2) return null;
+  let best = null;
+  for (const a of AREAS) {
+    const s = areaScore(a, nq);
+    if (s >= 14 && (!best || s > best.s)) best = { a, s };
+  }
+  return best ? best.a : null;
+}
+
+function areaPanel(a) {
+  const box = el('div', 'area-panel');
+  box.append(el('h2', null, 'خريطة المنطقة: ' + a.n));
+  const chips = el('div', 'area-terms');
+  a.terms.forEach((t) => chips.append(el('span', 'area-chip', t)));
+  box.append(chips);
+  const cards = (a.cards || []).filter((id) => COMPLAINTS[id]);
+  if (!cards.length) {
+    box.append(el('p', 'sub', 'المنطقة دي ليها كلمات بحث بس، ومفيش خدمات مسعّرة ليها في المحتوى المنشور — الدكتور يحدد.'));
+    return box;
+  }
+  cards.forEach((id) => {
+    const c = COMPLAINTS[id];
+    const wrap = el('div', 'area-card');
+    wrap.append(el('h3', null, c.title || id));
+    (c.prices || []).forEach((g) => {
+      const items = (g.items || []).map((it) => it[0] + ' — ' + egp(it[1]) + (it[2] === 'from' ? ' وأكثر' : ''));
+      const line = items.length ? items.join(' · ') : (g.quote || '');
+      if (line) wrap.append(el('p', 'area-line', (g.label ? g.label + ': ' : '') + line));
+    });
+    if (!(c.prices || []).length) wrap.append(el('p', 'area-line', 'السعر بيتحدد في الكشف.'));
+    box.append(wrap);
+  });
+  box.append(el('p', 'area-src', 'الأسعار دي من الكروت المنشورة على الموقع — للعرض في الكول سنتر، والسعر النهائي من الفرع.'));
+  return box;
+}
+
 function renderHome(q) {
   const asked = norm(q).length >= 2;
   chat.innerHTML = '';
@@ -2752,6 +2822,8 @@ function renderHome(q) {
 
   chat.className = 'chat';
   chat.append(el('div', 'bubble', q));
+  const _area = areaMatch(q);
+  if (_area) chat.append(areaPanel(_area));
 
   const ranked = rank(q);
   const best = ranked[0];
