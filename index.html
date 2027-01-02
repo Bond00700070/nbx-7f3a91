@@ -2800,7 +2800,8 @@ function areaPanel(a) {
   cards.forEach((id) => {
     const c = COMPLAINTS[id];
     const wrap = el('div', 'area-card');
-    wrap.append(el('h3', null, c.title || id));
+    const _t = c.title || ((entries.find((x) => x.id === id) || {}).title) || id;
+    wrap.append(el('h3', null, _t));
     (c.prices || []).forEach((g) => {
       const items = (g.items || []).map((it) => it[0] + ' — ' + egp(it[1]) + (it[2] === 'from' ? ' وأكثر' : ''));
       const line = items.length ? items.join(' · ') : (g.quote || '');
